@@ -345,6 +345,10 @@ build_model_finding <- function(path = "results/regression") {
   by_origin <- read("backtest_by_origin.csv")
   criteria <- read("backtest_criteria.csv")
   grid <- read("scenario_grid.csv")
+  round2 <- read("backtest_round2.csv")
+  mobility <- read("mobility_validation.csv")
+  retail_mob <- setNames(mobility$stringency_per_10[mobility$place == "retail_and_recreation"],
+                         mobility$country[mobility$place == "retail_and_recreation"])
   coef_of <- function(model, term) coefs[coefs$model == model & coefs$term == term, ]
   contact <- coef_of("M1a stringency only", "s:ct")
   zone <- coef_of("R1 Korea capital minus non-capital (levels)", "d_level:ct")
@@ -366,16 +370,21 @@ build_model_finding <- function(path = "results/regression") {
       "Where Korea's capital area was one distancing level stricter than the rest in the same month, its contact-intensive spending fell %.1f%% more than its other industries (16 months, p = %.3f), while zone case differences added nothing.",
       "In rolling-origin backtests (7 origins × 6 months), the stringency-only model cut error %.0f%% against the pre-COVID baseline and %.0f%% against an industry-mean shift and tied 3-month persistence; the pre-specified full model with cases passed 2 of 3 criteria (worse than the industry-mean shift by %.0f%%).",
       "Korea's coefficients got the direction of Taiwan's 2021 alert right (r = %.2f) but under-predicted its size.",
+      "Severity does not explain why the 2022 wave left spending intact: deaths, deaths with stringency, relief payments and consumer confidence each forecast worse than stringency alone (%d of %d pre-specified comparisons failed; error ratios %.2f–%.2f).",
+      "As a check on mechanism, 10 more stringency points went with %.1f and %.1f percentage points less retail and recreation mobility in Korea and Taiwan (Google, 2020–2022).",
       "Specifications fixed after one exploratory pass; associations, not causal effects."),
       abs(ten_contact), abs(g10$hi[g10$group == "contact-intensive"]),
       abs(g10$lo[g10$group == "contact-intensive"]), ten_other,
       100 * (1 - exp(zone$estimate)), zone$p,
       skill("stringency_only", "pre_covid_baseline"), skill("stringency_only", "industry_mean"),
-      100 * (rmse[["M1"]] / rmse[["industry_mean"]] - 1), transfer_r),
+      100 * (rmse[["M1"]] / rmse[["industry_mean"]] - 1), transfer_r,
+      sum(!round2$pass), nrow(round2), min(round2$rmse_ratio), max(round2$rmse_ratio),
+      abs(retail_mob[["Korea"]]), abs(retail_mob[["Taiwan"]])),
     checks = list(contact_negative = contact$estimate < 0 && contact$p < 0.01,
                   zone_negative = zone$estimate < 0 && zone$p < 0.01,
                   stringency_beats_cases = wins >= 5,
-                  skill_vs_baseline = skill("stringency_only", "pre_covid_baseline") >= 25),
+                  skill_vs_baseline = skill("stringency_only", "pre_covid_baseline") >= 25,
+                  mobility_falls = all(retail_mob < 0)),
     data = bt)
   names_shown <- c(stringency_only = "Stringency only", persistence_3m = "Last 3 months (persistence)",
                    M1_first_difference = "Full model, first differences", industry_mean = "Industry mean shift",

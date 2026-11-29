@@ -43,3 +43,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Google COVID-19 Community Mobility Reports (data/regressors/google_mobility_national_monthly.csv)
+Google LLC "Google COVID-19 Community Mobility Reports". https://www.google.com/covid19/mobility/
+Aggregated to national monthly means by src/prepare_regressors.R.
+
+OECD consumer confidence indicator (data/regressors/consumer_confidence_korea_oecd.csv)
+OECD (2026), Composite leading indicators: consumer confidence (CCICP), Korea. https://sdmx.oecd.org/
+Licensed under CC BY 4.0.

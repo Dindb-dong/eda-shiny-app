@@ -1,0 +1,5 @@
+"challenger","incumbent","rmse_ratio","origin_wins","pass"
+"severity_only","cases_only",1.18434826812461,3,FALSE
+"stringency_severity","stringency_only",1.49445859938266,0,FALSE
+"stringency_relief","stringency_only",1.07236663724778,1,FALSE
+"forecast_all","stringency_only",1.55082056725673,1,FALSE

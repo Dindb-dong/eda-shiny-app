@@ -15,13 +15,22 @@ industry <- read_industry_crosswalk()
 labels <- setNames(industry$label_en, industry$category)
 
 # 1. Dependent variable: log gap from each series' 2014-2019 trend + season baseline --------
-baseline_gap <- function(g, amount = g$amount_local, fit_before = onset) {
+# The baseline also carries the share of the three-day Lunar New Year holiday (eve, day,
+# day after) that falls in each month, so January/February shifts do not look like shocks.
+baseline_gap <- function(g, amount = g$amount_local, fit_before = onset, holiday = TRUE) {
   g$y <- log(amount)
-  fit <- lm(y ~ month_id + factor(season), data = g[g$date < fit_before, ])
+  f <- if (holiday) y ~ month_id + factor(season) + lny else y ~ month_id + factor(season)
+  fit <- lm(f, data = g[g$date < fit_before, ])
   g$gap <- g$y - predict(fit, newdata = g)
   g
 }
 spending <- read_spending()
+lny <- read.csv("data/regressors/lunar_new_year.csv")
+holiday_days <- as.Date(unlist(lapply(as.Date(lny$lunar_new_year_day), function(d) d + -1:1)), origin = "1970-01-01")
+holiday_share <- table(format(holiday_days, "%Y%m")) / 3
+spending$lny <- as.numeric(holiday_share[as.character(spending$month)])
+spending$lny[is.na(spending$lny)] <- 0
+stopifnot(all(tapply(spending$lny, spending$month %/% 100, sum) > 0))
 cpi <- read.csv("data/card_comparison/korea_taiwan_cpi_monthly.csv", fileEncoding = "UTF-8-BOM",
                 check.names = FALSE)
 cpi$month <- as.integer(sub("-", "", cpi[[1]]))
@@ -43,10 +52,32 @@ covid$lc[is.na(covid$lc) & covid$month_id == month_id(as.Date("2020-01-01"))] <-
 covid$s <- covid$stringency / 100
 covid$s_lag <- covid$s[match(paste(covid$country, covid$month_id - 1L), paste(covid$country, covid$month_id))]
 covid$s_lag[is.na(covid$s_lag)] <- 0  # December 2019: no restrictions
+# Severity. ld: log(1 + deaths per million). cfr3: deaths / cases over the current and two
+# previous months (absorbs the 2-3 week death lag); missing when those cases total < 100.
+covid$ld <- log1p(pmax(covid$deaths, 0) / population[covid$country] * 1e6)
+covid$ld[is.na(covid$ld) & covid$month_id == month_id(as.Date("2020-01-01"))] <- 0
+roll3 <- function(x, country) ave(ifelse(is.na(x), 0, x), country, FUN = function(v)
+  stats::filter(v, rep(1, 3), sides = 1))
+covid <- covid[order(covid$country, covid$month_id), ]
+cases3 <- roll3(covid$cases, covid$country); deaths3 <- roll3(covid$deaths, covid$country)
+covid$lcfr <- ifelse(cases3 >= 100 & deaths3 > 0, log(deaths3 / cases3), NA)
+covid$cfr3 <- ifelse(cases3 >= 100, deaths3 / cases3, NA)
+# Relief payments: share of the month's days inside a programme's spending window.
+relief <- read.csv("data/regressors/relief_payments.csv")
+relief_days <- do.call(rbind, lapply(seq_len(nrow(relief)), function(i)
+  data.frame(country = relief$country[i], date = seq(as.Date(relief$start_date[i]), as.Date(relief$end_date[i]), by = "day"))))
+relief_days$month_id <- month_id(relief_days$date)
+covid$relief <- 0
+r <- aggregate(list(days = relief_days$date), relief_days[c("country", "month_id")], length)
+at <- match(paste(r$country, r$month_id), paste(covid$country, covid$month_id))
+covid$relief[at] <- r$days / vapply(covid$covid_date[at], function(d) as.integer(format(seq(d, by = "month", length.out = 2)[2] - 1, "%d")), integer(1))
+# Consumer confidence (Korea; long-term average 100), centred. Forecasting model only.
+cci <- read.csv("data/regressors/consumer_confidence_korea_oecd.csv")
+covid$cci <- (cci$cci[match(covid$month_id, month_id(as.Date(paste0(cci$month, "01"), "%Y%m%d")))] - 100)
 
 panel <- function(country, area = "national") {
   d <- gaps[gaps$country == country & gaps$capital_area == area & gaps$month >= 202001, ]
-  d <- merge(d, covid[c("country", "month_id", "s", "s_lag", "lc")], by = c("country", "month_id"))
+  d <- merge(d, covid[c("country", "month_id", "s", "s_lag", "lc", "ld", "lcfr", "cfr3", "relief", "cci")], by = c("country", "month_id"))
   d$ct <- as.integer(d$category %in% contact)
   d$brk <- as.integer(d$month >= 202102)
   d[order(d$month, d$category), ]
@@ -73,10 +104,9 @@ local({
 # Self-check: the log gap matches historical_projection() (same baseline formula).
 local({
   g <- subset(spending, country == "Korea" & capital_area == "national" & category == "food")
-  h <- historical_projection(g[order(g$date), ])
-  k <- subset(gaps, country == "Korea" & capital_area == "national" & category == "food")
-  k <- k[order(k$date), ]
-  stopifnot(isTRUE(all.equal(k$gap, log(h$index / h$projected))))
+  g <- g[order(g$date), ]
+  h <- historical_projection(g)
+  stopifnot(isTRUE(all.equal(baseline_gap(g, holiday = FALSE)$gap, log(h$index / h$projected))))
 })
 
 fit_table <- function(formula, data, model, cluster = data$month) {
@@ -95,6 +125,11 @@ fit_table <- function(formula, data, model, cluster = data$month) {
 f_m1 <- gap ~ 0 + category + s + s:ct + lc + ct:lc
 f_cases <- gap ~ 0 + category + lc + ct:lc
 f_strict <- gap ~ 0 + category + s + s:ct
+# Round 2 (pre-specified before running; README): severity, relief payments, consumer confidence.
+f_severity <- gap ~ 0 + category + ld + ld:ct
+f_strict_severity <- gap ~ 0 + category + s + s:ct + ld + ld:ct
+f_strict_relief <- gap ~ 0 + category + s + s:ct + relief + relief:ct
+f_forecast <- gap ~ 0 + category + s + s:ct + ld + ld:ct + relief + relief:ct + cci
 m1 <- lm(f_m1, korea)
 # Pre-specified fallback for S1/S2: first differences of gap, s and lc, cumulated from the
 # last training gap with observed regressors (a conditional forecast).
@@ -153,7 +188,40 @@ coefficients <- rbind(
   fit_table(f_m1, korea_r3, "R3b CPI-deflated spending"),
   fit_table(f_fd, first_diff(korea)[!is.na(first_diff(korea)$dgap), ], "F1 first differences",
             cluster = first_diff(korea)$month[!is.na(first_diff(korea)$dgap)]))
+coefficients <- rbind(coefficients,
+  fit_table(f_severity, korea, "M2 deaths only"),
+  fit_table(f_strict_severity, korea, "M3 stringency + deaths"),
+  fit_table(f_strict_relief, korea, "M4 stringency + relief"),
+  fit_table(gap ~ 0 + category + s + s:ct + lc + lcfr + lc:ct + lcfr:ct, korea[!is.na(korea$lcfr), ],
+            "D cases and fatality rate (in-sample)",
+            cluster = korea$month[!is.na(korea$lcfr)]))
 coefficients <- coefficients[!grepl("brk", coefficients$term), ]
+# Wald tests that cases and the fatality rate carry equal weight (deaths-not-cases hypothesis).
+d_fit <- lm(gap ~ 0 + category + s + s:ct + lc + lcfr + lc:ct + lcfr:ct, korea[!is.na(korea$lcfr), ])
+d_v <- cluster_vcov(d_fit, korea$month[!is.na(korea$lcfr)])
+wald <- function(w, label) {
+  b <- coef(d_fit)
+  names(w) <- vapply(names(w), function(n) { parts <- strsplit(n, ":")[[1]]
+    if (n %in% names(b)) n else paste(rev(parts), collapse = ":") }, "")
+  est <- sum(w * b[names(w)]); se <- sqrt(drop(t(w) %*% d_v[names(w), names(w)] %*% w))
+  data.frame(test = label, estimate = est, se = se, p = 2 * pt(-abs(est / se), length(unique(korea$month[!is.na(korea$lcfr)])) - 1))
+}
+severity_tests <- rbind(
+  wald(c(lc = 1, lcfr = -1), "non-contact: cases = fatality rate"),
+  wald(c(lc = 1, lcfr = -1, "lc:ct" = 1, "lcfr:ct" = -1), "contact: cases = fatality rate"),
+  wald(c(lc = 1, "lc:ct" = 1), "contact: cases slope"),
+  wald(c(lcfr = 1, "lcfr:ct" = 1), "contact: fatality-rate slope"))
+write.csv(severity_tests, file.path(out, "severity_tests.csv"), row.names = FALSE)
+# Mobility validation: does stringency predict retail/recreation and transit mobility
+# (Google, national monthly means)? Mobility is a mediator, so it is an outcome here only.
+mob <- read.csv("data/regressors/google_mobility_national_monthly.csv")
+mob <- merge(mob[mob$days >= 20, ], transform(covid, month = (month_id - 1) %/% 12 * 100 + (month_id - 1) %% 12 + 1)[c("country", "month", "s", "ld", "lc")], by = c("country", "month"))
+mobility_check <- do.call(rbind, lapply(split(mob, list(mob$country, mob$place)), function(d) {
+  f <- lm(mean_pct ~ s + ld, d)
+  data.frame(country = d$country[1], place = d$place[1], months = nrow(d),
+             stringency_per_10 = coef(f)[["s"]] / 10, deaths_log = coef(f)[["ld"]], r2 = summary(f)$r.squared)
+}))
+write.csv(mobility_check, file.path(out, "mobility_validation.csv"), row.names = FALSE)
 bq <- apply(boot_coef, 2, quantile, c(0.05, 0.95))
 coefficients$boot_lo <- coefficients$boot_hi <- NA
 for (m in c("M1 Korea national", "M1a stringency only")) {
@@ -181,10 +249,15 @@ predict_models <- function(train, test) {
              pre_covid_baseline = 0,
              industry_mean = tapply(train$gap, train$category, mean)[test$category],
              persistence_3m = last3[test$category],
-             M1_first_difference = predict_fd(train, test))
+             M1_first_difference = predict_fd(train, test),
+             severity_only = predict(lm(f_severity, train), test),
+             stringency_severity = predict(lm(f_strict_severity, train), test),
+             stringency_relief = predict(lm(f_strict_relief, train), test),
+             forecast_all = predict(lm(f_forecast, train), test))
 }
 model_names <- c("M1", "stringency_only", "cases_only", "pre_covid_baseline", "industry_mean",
-                 "persistence_3m", "M1_first_difference")
+                 "persistence_3m", "M1_first_difference", "severity_only", "stringency_severity",
+                 "stringency_relief", "forecast_all")
 bt <- do.call(rbind, lapply(origins, function(o) {
   test <- korea[korea$month >= o & korea$month < add_months(o, 6), ]
   cbind(origin = o, predict_models(korea[korea$month < o, ], test))
@@ -230,6 +303,18 @@ criteria <- data.frame(
            rmse(transfer$actual_change - transfer$pred_change) <= rmse(transfer$actual_change),
            g("M1") < g("persistence_3m"), g("M1_first_difference") < g("industry_mean")))
 write.csv(criteria, file.path(out, "backtest_criteria.csv"), row.names = FALSE)
+
+# Round 2 rule: a challenger improves on its incumbent only if pooled RMSE <= 0.95 x the
+# incumbent's and it wins at least 5 of 7 origins.
+improves <- function(challenger, incumbent) {
+  w <- sum(sapply(split(by_origin, by_origin$origin), function(d)
+    d$rmse[d$model == challenger] < d$rmse[d$model == incumbent]))
+  data.frame(challenger = challenger, incumbent = incumbent, rmse_ratio = g(challenger) / g(incumbent),
+             origin_wins = w, pass = g(challenger) <= 0.95 * g(incumbent) && w >= 5)
+}
+round2 <- rbind(improves("severity_only", "cases_only"), improves("stringency_severity", "stringency_only"),
+                improves("stringency_relief", "stringency_only"), improves("forecast_all", "stringency_only"))
+write.csv(round2, file.path(out, "backtest_round2.csv"), row.names = FALSE)
 
 # 6. Scenarios -------------------------------------------------------------------------------
 # Driven by the stringency-only model (M1a): a deviation from the plan, justified because M1
@@ -278,6 +363,9 @@ ggsave(file.path(out, "scenario_swap.png"), p3, width = 9, height = 4.5, dpi = 1
 cat("\n== Coefficients ==\n"); print(coefficients[c("model", "term", "estimate", "se", "t", "n")], digits = 3)
 cat("\n== Backtest ==\n"); print(summary_bt, digits = 3)
 cat("\n== Criteria ==\n"); print(criteria, digits = 3)
+cat("\n== Round 2 ==\n"); print(round2, digits = 3)
+cat("\n== Severity tests ==\n"); print(severity_tests, digits = 3)
+cat("\n== Mobility validation ==\n"); print(mobility_check, digits = 3, row.names = FALSE)
 cat("\n== Leave one industry out (s:ct) ==\n"); print(loio[loio$term == "s:ct", c("dropped", "estimate", "se", "p")], digits = 3)
 cat("\n== Grid ==\n"); print(grid, digits = 3)
 cat("\n== Swap, mean over 2020-2021 ==\n"); print(aggregate(cbind(mid, lo, hi, m1_point) ~ group, swap[swap$month < as.Date("2022-01-01"), ], mean), digits = 3)

@@ -1,8 +1,8 @@
 "criterion","value","pass"
-"S1 skill vs pre-COVID baseline >= 25%",0.355821719562818,TRUE
-"S2 M1 beats industry mean",1.02674114356236,FALSE
+"S1 skill vs pre-COVID baseline >= 25%",0.354622315516474,TRUE
+"S2 M1 beats industry mean",1.02926503518605,FALSE
 "S3 stringency-only beats cases-only in >= 5 of 7 origins",7,TRUE
-"S4a transfer correlation > 0",0.542301366620261,TRUE
-"S4b transfer RMSE <= no change",0.95876610249219,TRUE
-"Info: M1 beats 3-month persistence",1.17629021970919,FALSE
-"Fallback F1: first-difference model beats industry mean",0.941841282054777,TRUE
+"S4a transfer correlation > 0",0.53841538098785,TRUE
+"S4b transfer RMSE <= no change",0.97426307720928,TRUE
+"Info: M1 beats 3-month persistence",1.17954369646531,FALSE
+"Fallback F1: first-difference model beats industry mean",0.950968577983081,TRUE
