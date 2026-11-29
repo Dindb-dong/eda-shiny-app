@@ -61,6 +61,12 @@ stopifnot(grepl('<li class="active">\\s*<a[^>]*data-value="findings"', as.charac
           identical(findings$survivors, "food"),
           all(vapply(finding_ids, function(id) all(unlist(findings[[id]]$checks)), logical(1))),
           !grepl("NA", findings$conclusion, fixed = TRUE))
+# Regression finding: read from results/regression (Rscript src/regression.R regenerates it).
+stopifnot(grepl("in all 7 backtests", findings$model$headline, fixed = TRUE),
+          grepl("2.8% lower contact-intensive spending", findings$model$headline, fixed = TRUE),
+          grepl("fell 5.7% more than its other industries", findings$model$takeaway, fixed = TRUE),
+          grepl("passed 2 of 3 criteria", findings$model$takeaway, fixed = TRUE),
+          !grepl("NA", findings$model$takeaway, fixed = TRUE))
 has <- function(id, text) grepl(text, findings[[id]]$headline, fixed = TRUE) || grepl(text, findings[[id]]$takeaway, fixed = TRUE)
 # (a) paths: Korea strict for 16 months, Taiwan for 3 in 2021; both case waves in 2022.
 stopifnot(has("paths", "(97.8% and 99.8% of all 2020–2022 cases)"),
