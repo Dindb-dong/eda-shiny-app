@@ -1,0 +1,19 @@
+block,family,tier,term,definition,lag,expected_sign
+P0,incumbent,P,zone_level + zone_level:ct,Korea capital/non-capital distancing level (day-weighted monthly mean; national-scheme months = 0 deviation),0,contact negative
+P1,H2 local cases,P,lc_p + lc_p:ct,log(1 + province new cases per million),0,contact negative
+P2,H7 weather,P,rain_anom + rain_anom:ct + t_anom + t_anom:ct,rainy days (>=1mm) and mean temperature minus province calendar-month 2014-2019 normal,0,rain: contact negative; temp: no sign pre-registered
+P3,H7 weather x restriction,P,rain_anom:s + rain_anom:s:ct,rain anomaly x national stringency/100,0,contact negative
+X1,H10a exposure,X,s:cshare + s:cshare:ct,stringency/100 x centred 2019 contact-industry share of province card spending,0,contact negative
+X2,H10c+H11 density and age,X,s:elderly + s:elderly:ct + s:ldens + s:ldens:ct,stringency/100 x centred 2019 share aged 65+ and log population density,0,contact negative (both)
+X3,H5 relief intensity,X,relief:rint + relief:rint:ct,relief-window share x centred log(national / province 2019 per-capita card spending),0,positive
+X4,H12 border x tourism,X,travel:tour + travel:tour:ct,OxCGRT C8/4 x centred log(province / national 2019 share of mobility+leisure spending),0,positive
+N0,incumbent,N,s + s:ct,national stringency/100,0,contact negative
+N1,H1 policy composites,N,venue + venue:ct + move + move:ct,venue = mean(C2/3 C3/2 C4/4); move = mean(C5/2 C6/3 C7/2),0,contact negative
+N2,H2 novelty,N,novelty + novelty:ct,max(0 log(cases_t) - log(max cases before t)),0,contact negative
+N3,H3+H4 adaptation,N,vax_full:ct + s:t_years:ct,fully vaccinated share; stringency x years since Jan 2020,0,positive (both)
+N4,H6 wealth,N,dkospi + dkrw,3-month log change in OECD Korea share prices and KRW/USD,1,kospi positive; krw negative
+TEST,global,P+X,all P1-P3 and X1-X4 terms jointly,permutation placebo of month-clustered Wald statistic (province labels permuted; weather by same calendar month of another year),,
+RULE,inference,P+X,,conservative p = max(wild cluster bootstrap by province (Webb 999 null imposed); CR1 by month F(q 35)); Holm across P1-P3 X1-X4 N1-N4,,
+RULE,backtest,,,origins 202101 202104 202107 202110 202201 202204 202207 horizon 6; B1 national; B3 province cross-section vs incumbent (FE + zone level); improves() = pooled RMSE <= 0.95 x incumbent and >= 5/7 origin wins; realized drivers,,
+RULE,robustness,,,unweighted main; without Jeju and Incheon mobility; without Seoul and Gyeonggi (merchant-location booking of online spending),,
+NOTRUN,H4 vaccine pass / H8 PM2.5 / H9 attention / H13 pent-up / H14 mediation / H15 events,,,PM2.5 free data start 2022-08; others deferred for time,,
