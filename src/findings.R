@@ -389,7 +389,10 @@ build_model_finding <- function(path = "results/regression") {
   names_shown <- c(stringency_only = "Stringency only", persistence_3m = "Last 3 months (persistence)",
                    M1_first_difference = "Full model, first differences", industry_mean = "Industry mean shift",
                    M1 = "Full model (stringency + cases)", cases_only = "Cases only",
-                   pre_covid_baseline = "Pre-COVID baseline (no change)")
+                   pre_covid_baseline = "Pre-COVID baseline (no change)",
+                   severity_only = "Deaths only", stringency_severity = "Stringency + deaths",
+                   stringency_relief = "Stringency + relief payments",
+                   forecast_all = "Stringency + deaths + relief + confidence")
   bt$label <- factor(names_shown[bt$model], levels = names_shown[bt$model][order(-bt$rmse)])
   bt$kind <- ifelse(bt$model == "stringency_only", "restrictions", ifelse(bt$model == "cases_only", "cases", "other"))
   f$plot <- ggplot(bt, aes(rmse, label, fill = kind)) + geom_col(width = .7) +
@@ -439,7 +442,7 @@ findings_ui <- function() {
 }
 
 findings_server <- function(input, output, findings) {
-  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340, model = 340)
+  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340, model = 440)
   lapply(finding_ids, function(id) {
     f <- findings[[id]]
     output[[paste0("finding_", id, "_headline")]] <- renderText(f$headline)
