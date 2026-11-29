@@ -461,10 +461,12 @@ build_drivers_finding <- function(path = "results/regression") {
   f$alt <- paste("Stacked bars of fitted stringency and record-case contributions with the actual contact-intensive gap, monthly 2020 to 2022.",
                  paste(sprintf("%s actual %.1f", format(ctm$date, "%Y-%m"), 100 * ctm$gap), collapse = "; "))
   sc$label <- sub(":.*", "", sc$scenario)
+  sc_cols <- setNames(c(orange, blue, "#7a4fa3", grey_bar), unique(sc$label))
   f$plot2 <- ggplot(sc, aes(month, pct_mid, colour = label, fill = label)) +
     geom_hline(yintercept = 0, colour = quiet) +
     geom_ribbon(aes(ymin = pct_lo5, ymax = pct_hi95), alpha = .12, colour = NA) + geom_line(linewidth = .8) +
     scale_x_continuous(breaks = 1:12) +
+    scale_colour_manual(values = sc_cols, aesthetics = c("colour", "fill")) +
     labs(x = "Month of a hypothetical epidemic", y = "Contact-intensive spending (%)", colour = NULL, fill = NULL) +
     chart_theme + theme(legend.position = "top", legend.justification = "left") + guides(colour = guide_legend(ncol = 2))
   f$alt2 <- paste("Scenario lines for four epidemic profiles.", paste(sprintf("%s mean %.1f%%", means$scenario, means$year_mean_mid), collapse = "; "))
