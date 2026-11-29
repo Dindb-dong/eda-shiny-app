@@ -1,0 +1,14 @@
+"score","challenger","incumbent","rmse_ratio","origin_wins","pass"
+"B3 province cross-section","P1","incumbent",1.00527472932976,3,FALSE
+"B3 province cross-section","P2","incumbent",1.00063377482904,3,FALSE
+"B3 province cross-section","P3","incumbent",0.999865796073289,5,FALSE
+"B3 province cross-section","X1","incumbent",1.00021282451122,3,FALSE
+"B3 province cross-section","X2","incumbent",0.999608343536043,2,FALSE
+"B3 province cross-section","X3","incumbent",1.00137809403159,2,FALSE
+"B3 province cross-section","X4","incumbent",0.999752881188034,3,FALSE
+"B3 province cross-section","full","incumbent",1.01514830538168,1,FALSE
+"B1 national","N1","incumbent",1.18756656665219,0,FALSE
+"B1 national","N2","incumbent",1.00952172532619,3,FALSE
+"B1 national","N3","incumbent",69.2010753723331,3,FALSE
+"B1 national","N4","incumbent",1.02841094651967,1,FALSE
+"B1 national","incumbent","persistence_3m",1.0054740323174,3,FALSE

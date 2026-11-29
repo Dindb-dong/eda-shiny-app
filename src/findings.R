@@ -2,7 +2,7 @@
 # Every headline number is computed here, so the text cannot drift from the data.
 # Depends on src/analysis.R, src/plots.R and src/covid_section.R (country colours).
 
-finding_ids <- c("paths", "cases", "restrictions", "industries", "detrended", "break")
+finding_ids <- c("paths", "cases", "restrictions", "industries", "detrended", "break", "model")
 research_question <- "During COVID-19, what moved card spending: case counts or government restrictions? South Korea and Taiwan, 2020–2022."
 pct <- function(x) sprintf("%+.1f%%", x)
 # Locale-independent month names for generated sentences.
@@ -325,6 +325,7 @@ build_findings <- function(spending, covid, categories, units) {
     "Answer, in three parts. First, not case counts: both countries' largest waves came in 2022, when spending mostly grew (Korean food and dining in %d of 12 months).",
     "Second, restrictions: spending dipped when rules were strict, and the timing followed each country's rules, through 2020–2021 in Korea (%s %s in 2020) and in Taiwan's short 2021 alert (%s %s from April to June).",
     "Third, the hit was uneven and restrictions do not explain everything: barely restricted Taiwan saw %s fall %.1f%% in 2020, and after detrending only %s keeps a link to stringency.",
+    "Fourth, a regression tested out of sample: in Korea, a model built on restrictions alone predicted later months better than one built on cases in all 7 backtests, and the link held when Korea's capital area was compared with the rest of the country in the same month, so the variable to watch in a similar epidemic is restriction intensity, especially for contact-intensive industries.",
     "Limits: 36 national months per country, shared trends and seasonality, nominal amounts, approximate industry matches, and a Taiwan source break that hides its alert from year-over-year comparisons. These are associations, not causal effects."),
     food_up[["Korea"]], tolower(korea_low$industry), pct(korea_low$change), tolower(hit$industry[1]), pct(hit$y2021[1]),
     tolower(taiwan_low$industry), abs(taiwan_low$change),
@@ -333,13 +334,93 @@ build_findings <- function(spending, covid, categories, units) {
 
   list(paths = paths, cases = cases_story, restrictions = restrictions, industries = industries,
        detrended = detrended, "break" = shift_story, conclusion = conclusion, survivors = survives$category,
-       alert = alert, peak_growth = peak_growth)
+       alert = alert, peak_growth = peak_growth, model = build_model_finding())
+}
+
+# (g) Regression, backtest and scenarios. Fitted offline by src/regression.R; read here.
+build_model_finding <- function(path = "results/regression") {
+  read <- function(file) read.csv(file.path(path, file))
+  coefs <- read("coefficients.csv")
+  bt <- read("backtest_summary.csv")
+  by_origin <- read("backtest_by_origin.csv")
+  criteria <- read("backtest_criteria.csv")
+  grid <- read("scenario_grid.csv")
+  round2 <- read("backtest_round2.csv")
+  mobility <- read("mobility_validation.csv")
+  retail_mob <- setNames(mobility$stringency_per_10[mobility$place == "retail_and_recreation"],
+                         mobility$country[mobility$place == "retail_and_recreation"])
+  coef_of <- function(model, term) coefs[coefs$model == model & coefs$term == term, ]
+  contact <- coef_of("M1a stringency only", "s:ct")
+  zone <- coef_of("R1 Korea capital minus non-capital (levels)", "d_level:ct")
+  rmse <- setNames(bt$rmse, bt$model)
+  wins <- sum(tapply(seq_len(nrow(by_origin)), by_origin$origin, function(i) {
+    d <- by_origin[i, ]; d$rmse[d$model == "stringency_only"] < d$rmse[d$model == "cases_only"]
+  }))
+  g10 <- grid[grid$stringency == 10, ]
+  ten_contact <- g10$mid[g10$group == "contact-intensive"]
+  ten_other <- g10$mid[g10$group == "non-contact"]
+  transfer_r <- criteria$value[grepl("^S4a", criteria$criterion)]
+  skill <- function(m, ref) 100 * (1 - rmse[[m]] / rmse[[ref]])
+  f <- list(
+    headline = sprintf("A restriction model out-predicts a case model in all %d backtests: a 10-point rise in stringency went with %.1f%% lower contact-intensive spending in Korea",
+                       wins, abs(ten_contact)),
+    takeaway = sprintf(paste(
+      "Dependent variable: each Korean industry's log gap from its 2014–2019 trend and season, 2020–2022 (7 industries × 36 months).",
+      "Contact-intensive industries (food, apparel, health/education/leisure, vehicles and air travel) fell %.1f%% per 10 stringency points (90%% month-block bootstrap %.1f%% to %.1f%%); other industries %+.1f%%.",
+      "Where Korea's capital area was one distancing level stricter than the rest in the same month, its contact-intensive spending fell %.1f%% more than its other industries (16 months, p = %.3f), while zone case differences added nothing.",
+      "In rolling-origin backtests (7 origins × 6 months), the stringency-only model cut error %.0f%% against the pre-COVID baseline and %.0f%% against an industry-mean shift and tied 3-month persistence; the pre-specified full model with cases passed 2 of 3 criteria (worse than the industry-mean shift by %.0f%%).",
+      "Korea's coefficients got the direction of Taiwan's 2021 alert right (r = %.2f) but under-predicted its size.",
+      "Severity does not explain why the 2022 wave left spending intact: deaths, deaths with stringency, relief payments and consumer confidence each forecast worse than stringency alone (%d of %d pre-specified comparisons failed; error ratios %.2f–%.2f).",
+      "As a check on mechanism, 10 more stringency points went with %.1f and %.1f percentage points less retail and recreation mobility in Korea and Taiwan (Google, 2020–2022).",
+      "Specifications fixed after one exploratory pass; associations, not causal effects."),
+      abs(ten_contact), abs(g10$hi[g10$group == "contact-intensive"]),
+      abs(g10$lo[g10$group == "contact-intensive"]), ten_other,
+      100 * (1 - exp(zone$estimate)), zone$p,
+      skill("stringency_only", "pre_covid_baseline"), skill("stringency_only", "industry_mean"),
+      100 * (rmse[["M1"]] / rmse[["industry_mean"]] - 1), transfer_r,
+      sum(!round2$pass), nrow(round2), min(round2$rmse_ratio), max(round2$rmse_ratio),
+      abs(retail_mob[["Korea"]]), abs(retail_mob[["Taiwan"]])),
+    checks = list(contact_negative = contact$estimate < 0 && contact$p < 0.01,
+                  zone_negative = zone$estimate < 0 && zone$p < 0.01,
+                  stringency_beats_cases = wins >= 5,
+                  skill_vs_baseline = skill("stringency_only", "pre_covid_baseline") >= 25,
+                  mobility_falls = all(retail_mob < 0)),
+    data = bt)
+  names_shown <- c(stringency_only = "Stringency only", persistence_3m = "Last 3 months (persistence)",
+                   M1_first_difference = "Full model, first differences", industry_mean = "Industry mean shift",
+                   M1 = "Full model (stringency + cases)", cases_only = "Cases only",
+                   pre_covid_baseline = "Pre-COVID baseline (no change)",
+                   severity_only = "Deaths only", stringency_severity = "Stringency + deaths",
+                   stringency_relief = "Stringency + relief payments",
+                   forecast_all = "Stringency + deaths + relief + confidence")
+  bt$label <- factor(names_shown[bt$model], levels = names_shown[bt$model][order(-bt$rmse)])
+  bt$kind <- ifelse(bt$model == "stringency_only", "restrictions", ifelse(bt$model == "cases_only", "cases", "other"))
+  f$plot <- ggplot(bt, aes(rmse, label, fill = kind)) + geom_col(width = .7) +
+    geom_text(aes(label = sprintf("%.3f", rmse)), hjust = -0.15, size = 3.6, colour = quiet) +
+    scale_fill_manual(values = c(restrictions = blue, cases = orange, other = grey_bar), guide = "none") +
+    scale_x_continuous(expand = expansion(mult = c(0, .15))) +
+    labs(x = "Out-of-sample error (RMSE of log gap), Korea 2021–2022", y = NULL) + chart_theme
+  f$alt <- paste("Bar chart of backtest error by model.", paste(sprintf("%s %.3f", names_shown[bt$model], bt$rmse), collapse = "; "))
+  grid$group <- factor(grid$group, levels = c("contact-intensive", "non-contact"))
+  f$plot2 <- ggplot(grid, aes(stringency, mid, ymin = lo, ymax = hi, colour = group, fill = group)) +
+    geom_hline(yintercept = 0, colour = quiet) +
+    geom_ribbon(alpha = .18, colour = NA) + geom_line(linewidth = .8) + geom_point(size = 2.5) +
+    scale_colour_manual(values = c("contact-intensive" = orange, "non-contact" = blue), name = NULL) +
+    scale_fill_manual(values = c("contact-intensive" = orange, "non-contact" = blue), name = NULL) +
+    labs(x = "Scenario: restriction stringency held at (0–100)", y = "Spending vs no restrictions (%)") +
+    chart_theme + theme(legend.position = "top", legend.justification = "left")
+  f$alt2 <- paste("Scenario lines: predicted spending change by stringency.",
+                  paste(sprintf("%s at %d: %.1f%%", grid$group, grid$stringency, grid$mid), collapse = "; "))
+  f$table <- data.frame(Model = names_shown[bt$model], RMSE = bt$rmse, MAE = bt$mae,
+                        "Skill vs pre-COVID baseline (%)" = 100 * bt$skill_vs_baseline, check.names = FALSE)
+  f$table <- f$table[order(f$table$RMSE), ]
+  f
 }
 
 findings_ui <- function() {
   finding <- function(id) {
     plots <- list(plotOutput(paste0("finding_", id), height = "auto"))
-    if (id == "restrictions") plots <- c(plots, list(plotOutput("finding_restrictions_2", height = "auto")))
+    if (id %in% c("restrictions", "model")) plots <- c(plots, list(plotOutput(paste0("finding_", id, "_2"), height = "auto")))
     tags$section(class = "analysis-section finding",
       tags$h2(textOutput(paste0("finding_", id, "_headline"), inline = TRUE)),
       tags$figure(plots,
@@ -352,7 +433,7 @@ findings_ui <- function() {
   tagList(
     tags$p(class = "findings-question", research_question),
     tags$p(class = "chart-note findings-intro",
-           "Six figures, one idea each: the restriction and case paths, then cases against spending, restrictions against spending, the industries hit, what survives detrending, and one data caveat. COVID-19 measures are national; card spending is nationwide, January 2020 – December 2022."),
+           "Seven figures, one idea each: the restriction and case paths, then cases against spending, restrictions against spending, the industries hit, what survives detrending, one data caveat, and a regression that is tested out of sample. COVID-19 measures are national; card spending is nationwide, January 2020 – December 2022."),
     lapply(finding_ids, finding),
     tags$section(class = "analysis-section finding",
       tags$h2("What this means, and its limits"),
@@ -361,7 +442,7 @@ findings_ui <- function() {
 }
 
 findings_server <- function(input, output, findings) {
-  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340)
+  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340, model = 440)
   lapply(finding_ids, function(id) {
     f <- findings[[id]]
     output[[paste0("finding_", id, "_headline")]] <- renderText(f$headline)
@@ -372,6 +453,7 @@ findings_server <- function(input, output, findings) {
   })
   output$finding_restrictions_2 <- renderPlot(findings$restrictions$plot2, height = 340,
                                               alt = findings$restrictions$alt2)
+  output$finding_model_2 <- renderPlot(findings$model$plot2, height = 340, alt = findings$model$alt2)
   output$findings_conclusion <- renderText(findings$conclusion)
   output$findings_download <- downloadHandler(
     filename = "key-findings-data.csv",
