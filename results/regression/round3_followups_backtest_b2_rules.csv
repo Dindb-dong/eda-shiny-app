@@ -1,0 +1,4 @@
+"challenger","incumbent","rmse_ratio","origin_wins","pass"
+"two_part_novelty","two_part",1.011286311068,4,FALSE
+"two_part","national_only",0.617188316499291,7,TRUE
+"two_part","persistence_3m",1.1588343185151,2,FALSE
