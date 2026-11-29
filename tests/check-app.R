@@ -68,6 +68,9 @@ stopifnot(grepl("in all 7 backtests", findings$model$headline, fixed = TRUE),
           grepl("passed 2 of 3 criteria", findings$model$takeaway, fixed = TRUE),
           grepl("4 of 4 pre-specified comparisons failed", findings$model$takeaway, fixed = TRUE),
           !grepl("NA", findings$model$takeaway, fixed = TRUE))
+stopifnot(grepl("further 2.5% each time cases doubled", findings$drivers$headline, fixed = TRUE),
+          grepl("p = 0.44 under a province-permutation placebo", findings$drivers$takeaway, fixed = TRUE),
+          !grepl("NA", findings$drivers$takeaway, fixed = TRUE))
 has <- function(id, text) grepl(text, findings[[id]]$headline, fixed = TRUE) || grepl(text, findings[[id]]$takeaway, fixed = TRUE)
 # (a) paths: Korea strict for 16 months, Taiwan for 3 in 2021; both case waves in 2022.
 stopifnot(has("paths", "(97.8% and 99.8% of all 2020–2022 cases)"),
@@ -412,4 +415,4 @@ testServer(covidTabServer, args = list(covid_daily = read_covid_daily()), {
   session$setInputs(freq = "daily", dist_type = "md")
   stopifnot(startsWith(output$dist_plot$src, "data:image/png"))
 })
-cat(sprintf("All %d dashboard views and the seven Key findings plots rendered. All seven regional industries, geography, leads, transforms, forecasts, CSV downloads and the COVID-19 comparison section verified.\n", length(view_names)))
+cat(sprintf("All %d dashboard views and the eight Key findings plots rendered. All seven regional industries, geography, leads, transforms, forecasts, CSV downloads and the COVID-19 comparison section verified.\n", length(view_names)))
