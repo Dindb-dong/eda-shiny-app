@@ -5,7 +5,7 @@ contact <- c("food", "apparel", "health_education_leisure", "mobility")
 rg <- "data/regressors"
 
 ps <- read.csv("data/card_spending_by_province_korea_2014_2022.csv")
-ps <- ps[grepl("^KR-[0-9]+$", ps$unit_code), ]
+ps <- ps[grepl("^KR-[0-9]+$", ps$unit_code) | ps$unit_code == "national", ]
 stopifnot(all(is.finite(ps$amount_local) & ps$amount_local > 0))
 ps$date <- as.Date(paste0(ps$month, "01"), "%Y%m%d")
 ps$month_id <- month_id(ps$date)
@@ -83,7 +83,7 @@ nat_x$vax_full[is.na(nat_x$vax_full)] <- 0; nat_x$boost[is.na(nat_x$boost)] <- 0
 # Months since onset: adaptation / fatigue clock.
 nat_x$t_years <- (nat_x$month_index - 1) / 12
 
-prov_panel <- ps[ps$month >= 202001, c("unit_code", "unit_name", "category", "month", "month_id",
+prov_panel <- ps[ps$month >= 202001 & ps$unit_code != "national", c("unit_code", "unit_name", "category", "month", "month_id",
                                        "season", "gap", "amount_local", "base_amount")]
 prov_panel <- merge(prov_panel, pc[c("unit_code", "month", "lc_p", "ld_p")], by = c("unit_code", "month"), all.x = TRUE)
 prov_panel$lc_p[is.na(prov_panel$lc_p)] <- 0; prov_panel$ld_p[is.na(prov_panel$ld_p)] <- 0
