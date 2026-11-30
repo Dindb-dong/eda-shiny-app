@@ -2,7 +2,7 @@
 # Every headline number is computed here, so the text cannot drift from the data.
 # Depends on src/analysis.R, src/plots.R and src/covid_section.R (country colours).
 
-finding_ids <- c("paths", "cases", "restrictions", "industries", "detrended", "break", "model")
+finding_ids <- c("paths", "cases", "restrictions", "industries", "detrended", "break", "model", "drivers")
 research_question <- "During COVID-19, what moved card spending: case counts or government restrictions? South Korea and Taiwan, 2020–2022."
 pct <- function(x) sprintf("%+.1f%%", x)
 # Locale-independent month names for generated sentences.
@@ -326,6 +326,7 @@ build_findings <- function(spending, covid, categories, units) {
     "Second, restrictions: spending dipped when rules were strict, and the timing followed each country's rules, through 2020–2021 in Korea (%s %s in 2020) and in Taiwan's short 2021 alert (%s %s from April to June).",
     "Third, the hit was uneven and restrictions do not explain everything: barely restricted Taiwan saw %s fall %.1f%% in 2020, and after detrending only %s keeps a link to stringency.",
     "Fourth, a regression tested out of sample: in Korea, a model built on restrictions alone predicted later months better than one built on cases in all 7 backtests, and the link held when Korea's capital area was compared with the rest of the country in the same month, so the variable to watch in a similar epidemic is restriction intensity, especially for contact-intensive industries.",
+    "Fifth, a second driver: months in which cases broke the previous peak cut contact-intensive spending further, which is why Omicron's huge but quickly plateauing wave left only a short dip; case levels, weather, province traits and 18 weaker variables tested together added nothing once checked against a permutation placebo.",
     "Limits: 36 national months per country, shared trends and seasonality, nominal amounts, approximate industry matches, and a Taiwan source break that hides its alert from year-over-year comparisons. These are associations, not causal effects."),
     food_up[["Korea"]], tolower(korea_low$industry), pct(korea_low$change), tolower(hit$industry[1]), pct(hit$y2021[1]),
     tolower(taiwan_low$industry), abs(taiwan_low$change),
@@ -334,7 +335,7 @@ build_findings <- function(spending, covid, categories, units) {
 
   list(paths = paths, cases = cases_story, restrictions = restrictions, industries = industries,
        detrended = detrended, "break" = shift_story, conclusion = conclusion, survivors = survives$category,
-       alert = alert, peak_growth = peak_growth, model = build_model_finding())
+       alert = alert, peak_growth = peak_growth, model = build_model_finding(), drivers = build_drivers_finding())
 }
 
 # (g) Regression, backtest and scenarios. Fitted offline by src/regression.R; read here.
@@ -417,10 +418,66 @@ build_model_finding <- function(path = "results/regression") {
   f
 }
 
+# (h) Round 3: stringency + record-breaking cases. Fitted offline by src/regression_multi.R and
+# src/regression_round3_story.R (pre-registered in results/regression/prereg_round3.csv); read here.
+build_drivers_finding <- function(path = "results/regression") {
+  read <- function(file) read.csv(file.path(path, file))
+  eq <- read("round3_equation.csv")
+  ctm <- read("round3_contributions.csv")
+  sc <- read("round3_scenarios.csv")
+  blocks <- read("round3_block_tests.csv")
+  glob <- read("round3_global_test.csv")
+  row <- function(pattern) eq[grepl(pattern, eq$term), ][1, ]
+  s10 <- row("^stringency, contact"); rec <- row("^record-breaking cases, contact")
+  n2 <- blocks[blocks$block == "N2", ]
+  prov <- blocks[grepl("^[PX]", blocks$block), ]
+  means <- unique(sc[c("scenario", "year_mean_mid")])
+  f <- list(
+    headline = sprintf("Two drivers, not one: %.1f%% per 10 stringency points, and a further %.1f%% each time cases doubled past their previous peak",
+                       abs(s10$pct_mid), abs(rec$pct_mid)),
+    takeaway = sprintf(paste(
+      "Contact-intensive spending, Korea 2020–2022: stringency %.1f%% per 10 points (90%% month-block bootstrap %.1f%% to %.1f%%); record-breaking cases %.1f%% per doubling above the previous monthly peak (%.1f%% to %.1f%%); R² %.3f against %.3f for stringency alone.",
+      "Record months were pre-registered and survived the Holm correction across 11 blocks (p = %.3f), and dropping early 2020 or the Omicron peak kept the sign; case levels did not matter, which is why Omicron left only a short dip.",
+      "On a 16-province × 7-industry panel, none of %d province or exposure blocks (province cases, weather, weather × rules, ageing and density, relief intensity, tourism exposure) survived, and all 18 terms together gave p = %.2f under a province-permutation placebo although the textbook F-test said p < 0.001.",
+      "The added driver did not improve 6-month forecasts. Scenario means over 12 months: %s.",
+      "Associations, not causal effects."),
+      abs(s10$pct_mid), abs(s10$pct_hi95), abs(s10$pct_lo5), abs(rec$pct_mid), abs(rec$pct_hi95), abs(rec$pct_lo5),
+      s10$r2_two_driver, s10$r2_stringency_only, n2$p_holm, nrow(prov), glob$p_permutation,
+      paste(sprintf("%s %.1f%%", sub(":.*", "", means$scenario), means$year_mean_mid), collapse = "; ")),
+    checks = list(stringency_negative = s10$pct_hi95 < 0, records_negative = rec$pct_hi95 < 0,
+                  records_survive_holm = n2$p_holm < 0.05, province_blocks_fail = all(prov$p_holm > 0.05),
+                  placebo_not_significant = glob$p_permutation > 0.1),
+    data = ctm)
+  ctm$date <- as.Date(ctm$date)
+  long <- rbind(data.frame(date = ctm$date, part = "Stringency", value = 100 * ctm$stringency),
+                data.frame(date = ctm$date, part = "Record-breaking cases", value = 100 * ctm$record_cases))
+  f$plot <- ggplot(long, aes(date, value, fill = part)) + geom_hline(yintercept = 0, colour = quiet) +
+    geom_col(width = 25) +
+    geom_line(data = ctm, aes(date, 100 * gap), inherit.aes = FALSE, linewidth = .7) +
+    geom_point(data = ctm, aes(date, 100 * gap), inherit.aes = FALSE, size = 1.4) +
+    scale_fill_manual(values = c("Stringency" = blue, "Record-breaking cases" = orange), name = NULL) +
+    labs(x = NULL, y = "Contact-intensive spending vs baseline\n(log points × 100; line = actual)") +
+    chart_theme + theme(legend.position = "top", legend.justification = "left")
+  f$alt <- paste("Stacked bars of fitted stringency and record-case contributions with the actual contact-intensive gap, monthly 2020 to 2022.",
+                 paste(sprintf("%s actual %.1f", format(ctm$date, "%Y-%m"), 100 * ctm$gap), collapse = "; "))
+  sc$label <- sub(":.*", "", sc$scenario)
+  sc_cols <- setNames(c(orange, blue, "#7a4fa3", grey_bar), unique(sc$label))
+  f$plot2 <- ggplot(sc, aes(month, pct_mid, colour = label, fill = label)) +
+    geom_hline(yintercept = 0, colour = quiet) +
+    geom_ribbon(aes(ymin = pct_lo5, ymax = pct_hi95), alpha = .12, colour = NA) + geom_line(linewidth = .8) +
+    scale_x_continuous(breaks = 1:12) +
+    scale_colour_manual(values = sc_cols, aesthetics = c("colour", "fill")) +
+    labs(x = "Month of a hypothetical epidemic", y = "Contact-intensive spending (%)", colour = NULL, fill = NULL) +
+    chart_theme + theme(legend.position = "top", legend.justification = "left") + guides(colour = guide_legend(ncol = 2))
+  f$alt2 <- paste("Scenario lines for four epidemic profiles.", paste(sprintf("%s mean %.1f%%", means$scenario, means$year_mean_mid), collapse = "; "))
+  f$table <- data.frame(Term = eq$term, "Effect (%)" = eq$pct_mid, "5%" = eq$pct_lo5, "95%" = eq$pct_hi95, check.names = FALSE)
+  f
+}
+
 findings_ui <- function() {
   finding <- function(id) {
     plots <- list(plotOutput(paste0("finding_", id), height = "auto"))
-    if (id %in% c("restrictions", "model")) plots <- c(plots, list(plotOutput(paste0("finding_", id, "_2"), height = "auto")))
+    if (id %in% c("restrictions", "model", "drivers")) plots <- c(plots, list(plotOutput(paste0("finding_", id, "_2"), height = "auto")))
     tags$section(class = "analysis-section finding",
       tags$h2(textOutput(paste0("finding_", id, "_headline"), inline = TRUE)),
       tags$figure(plots,
@@ -433,7 +490,7 @@ findings_ui <- function() {
   tagList(
     tags$p(class = "findings-question", research_question),
     tags$p(class = "chart-note findings-intro",
-           "Seven figures, one idea each: the restriction and case paths, then cases against spending, restrictions against spending, the industries hit, what survives detrending, one data caveat, and a regression that is tested out of sample. COVID-19 measures are national; card spending is nationwide, January 2020 – December 2022."),
+           "Eight figures, one idea each: the restriction and case paths, then cases against spending, restrictions against spending, the industries hit, what survives detrending, one data caveat, a regression that is tested out of sample, and the second driver that survived a pre-registered multi-variable test. COVID-19 measures are national; card spending is nationwide, January 2020 – December 2022."),
     lapply(finding_ids, finding),
     tags$section(class = "analysis-section finding",
       tags$h2("What this means, and its limits"),
@@ -442,7 +499,7 @@ findings_ui <- function() {
 }
 
 findings_server <- function(input, output, findings) {
-  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340, model = 440)
+  heights <- c(paths = 420, cases = 380, restrictions = 260, industries = 380, detrended = 340, "break" = 340, model = 440, drivers = 400)
   lapply(finding_ids, function(id) {
     f <- findings[[id]]
     output[[paste0("finding_", id, "_headline")]] <- renderText(f$headline)
@@ -454,6 +511,7 @@ findings_server <- function(input, output, findings) {
   output$finding_restrictions_2 <- renderPlot(findings$restrictions$plot2, height = 340,
                                               alt = findings$restrictions$alt2)
   output$finding_model_2 <- renderPlot(findings$model$plot2, height = 340, alt = findings$model$alt2)
+  output$finding_drivers_2 <- renderPlot(findings$drivers$plot2, height = 380, alt = findings$drivers$alt2)
   output$findings_conclusion <- renderText(findings$conclusion)
   output$findings_download <- downloadHandler(
     filename = "key-findings-data.csv",
