@@ -1,0 +1,551 @@
+"series","contrast","year","role","value"
+"online FD","A: May-Jul minus Mar-Apr",2021,"treated",0.743629906491527
+"online FD","A: May-Jul minus Mar-Apr",2014,"placebo",0.239598807477623
+"online FD","A: May-Jul minus Mar-Apr",2015,"placebo",-0.180237590714434
+"online FD","A: May-Jul minus Mar-Apr",2016,"placebo",0.0717580643017719
+"online FD","A: May-Jul minus Mar-Apr",2017,"placebo",0.126998066705056
+"online FD","A: May-Jul minus Mar-Apr",2018,"placebo",0.351567514133798
+"online FD","A: May-Jul minus Mar-Apr",2019,"placebo",0.346815516815262
+"online FD","A: May-Jul minus Mar-Apr",2023,"placebo",0.0542936204693873
+"online FD","A: May-Jul minus Mar-Apr",2024,"placebo",0.0499496492962628
+"online FD","A: May-Jul minus Mar-Apr",2025,"placebo",0.0467091009453142
+"online FD","A: May-Jul minus Mar-Apr",2026,"placebo",0.0552718583960718
+"online FD","B: Apr-May minus Mar",2022,"treated",0.215925045949991
+"online FD","B: Apr-May minus Mar",2014,"placebo",0.163546052161706
+"online FD","B: Apr-May minus Mar",2015,"placebo",-0.280710649997822
+"online FD","B: Apr-May minus Mar",2016,"placebo",-0.0165722460575068
+"online FD","B: Apr-May minus Mar",2017,"placebo",0.132008914694364
+"online FD","B: Apr-May minus Mar",2018,"placebo",0.316221169756329
+"online FD","B: Apr-May minus Mar",2019,"placebo",0.153046555739209
+"online FD","B: Apr-May minus Mar",2023,"placebo",0.0443728646639876
+"online FD","B: Apr-May minus Mar",2024,"placebo",0.0330193112944954
+"online FD","B: Apr-May minus Mar",2025,"placebo",0.0188733677133257
+"online FD","B: Apr-May minus Mar",2026,"placebo",0.0267367889499077
+"online CT","A: May-Jul minus Mar-Apr",2021,"treated",0.174739797037155
+"online CT","A: May-Jul minus Mar-Apr",2014,"placebo",0.216411468798128
+"online CT","A: May-Jul minus Mar-Apr",2015,"placebo",-0.00146185882319827
+"online CT","A: May-Jul minus Mar-Apr",2016,"placebo",0.0866329561464312
+"online CT","A: May-Jul minus Mar-Apr",2017,"placebo",0.151115066706534
+"online CT","A: May-Jul minus Mar-Apr",2018,"placebo",0.163163519548888
+"online CT","A: May-Jul minus Mar-Apr",2019,"placebo",0.0424945753746435
+"online CT","A: May-Jul minus Mar-Apr",2023,"placebo",0.0266137564881177
+"online CT","A: May-Jul minus Mar-Apr",2024,"placebo",0.0209854251462289
+"online CT","A: May-Jul minus Mar-Apr",2025,"placebo",0.0832216579994203
+"online CT","A: May-Jul minus Mar-Apr",2026,"placebo",0.0531956272210756
+"online CT","B: Apr-May minus Mar",2022,"treated",0.0196668133529947
+"online CT","B: Apr-May minus Mar",2014,"placebo",0.332491882252025
+"online CT","B: Apr-May minus Mar",2015,"placebo",0.0851468822170531
+"online CT","B: Apr-May minus Mar",2016,"placebo",0.181410740931405
+"online CT","B: Apr-May minus Mar",2017,"placebo",0.0462606544323414
+"online CT","B: Apr-May minus Mar",2018,"placebo",0.176737152075667
+"online CT","B: Apr-May minus Mar",2019,"placebo",0.0166521004639364
+"online CT","B: Apr-May minus Mar",2023,"placebo",0.0427840049398895
+"online CT","B: Apr-May minus Mar",2024,"placebo",0.0402077661805436
+"online CT","B: Apr-May minus Mar",2025,"placebo",0.0522874477920325
+"online CT","B: Apr-May minus Mar",2026,"placebo",0.0331024777385807
+"online EE","A: May-Jul minus Mar-Apr",2021,"treated",0.027086719066503
+"online EE","A: May-Jul minus Mar-Apr",2014,"placebo",0.114426663432148
+"online EE","A: May-Jul minus Mar-Apr",2015,"placebo",0.0608270041415082
+"online EE","A: May-Jul minus Mar-Apr",2016,"placebo",0.0610437520354559
+"online EE","A: May-Jul minus Mar-Apr",2017,"placebo",0.0311111262225339
+"online EE","A: May-Jul minus Mar-Apr",2018,"placebo",0.0876011253689235
+"online EE","A: May-Jul minus Mar-Apr",2019,"placebo",0.0604897611499027
+"online EE","A: May-Jul minus Mar-Apr",2023,"placebo",0.0693000072761869
+"online EE","A: May-Jul minus Mar-Apr",2024,"placebo",0.0215077379338666
+"online EE","A: May-Jul minus Mar-Apr",2025,"placebo",0.0584258504675255
+"online EE","A: May-Jul minus Mar-Apr",2026,"placebo",-0.021846237325871
+"online EE","B: Apr-May minus Mar",2022,"treated",-0.194002151015599
+"online EE","B: Apr-May minus Mar",2014,"placebo",0.0490306284436564
+"online EE","B: Apr-May minus Mar",2015,"placebo",-0.0525753397930444
+"online EE","B: Apr-May minus Mar",2016,"placebo",-0.0583368824939647
+"online EE","B: Apr-May minus Mar",2017,"placebo",-0.115639746061902
+"online EE","B: Apr-May minus Mar",2018,"placebo",-0.0181599250485895
+"online EE","B: Apr-May minus Mar",2019,"placebo",-0.0368715258510868
+"online EE","B: Apr-May minus Mar",2023,"placebo",-0.0865866756769655
+"online EE","B: Apr-May minus Mar",2024,"placebo",-0.142197603566544
+"online EE","B: Apr-May minus Mar",2025,"placebo",-0.11675474092516
+"online EE","B: Apr-May minus Mar",2026,"placebo",-0.152070581898315
+"online TR","A: May-Jul minus Mar-Apr",2021,"treated",-0.730479568607517
+"online TR","A: May-Jul minus Mar-Apr",2014,"placebo",0.0196475674596108
+"online TR","A: May-Jul minus Mar-Apr",2015,"placebo",0.0252228895048319
+"online TR","A: May-Jul minus Mar-Apr",2016,"placebo",-0.0530540302247573
+"online TR","A: May-Jul minus Mar-Apr",2017,"placebo",-0.0867758884288641
+"online TR","A: May-Jul minus Mar-Apr",2018,"placebo",-0.0673996370351375
+"online TR","A: May-Jul minus Mar-Apr",2019,"placebo",0.0422730987457065
+"online TR","A: May-Jul minus Mar-Apr",2023,"placebo",0.0187920401717498
+"online TR","A: May-Jul minus Mar-Apr",2024,"placebo",0.00496779950474746
+"online TR","A: May-Jul minus Mar-Apr",2025,"placebo",-0.0466896057143877
+"online TR","A: May-Jul minus Mar-Apr",2026,"placebo",0.0034690847951353
+"online TR","B: Apr-May minus Mar",2022,"treated",-0.29654371286248
+"online TR","B: Apr-May minus Mar",2014,"placebo",-0.0442466976239544
+"online TR","B: Apr-May minus Mar",2015,"placebo",-0.0663801744189065
+"online TR","B: Apr-May minus Mar",2016,"placebo",-0.106974904693644
+"online TR","B: Apr-May minus Mar",2017,"placebo",-0.19355810861456
+"online TR","B: Apr-May minus Mar",2018,"placebo",-0.178306140425157
+"online TR","B: Apr-May minus Mar",2019,"placebo",-0.0682184444091725
+"online TR","B: Apr-May minus Mar",2023,"placebo",-0.0460758028942898
+"online TR","B: Apr-May minus Mar",2024,"placebo",-0.0783361335965509
+"online TR","B: Apr-May minus Mar",2025,"placebo",-0.111864734740653
+"online TR","B: Apr-May minus Mar",2026,"placebo",-0.128495335061764
+"online LG","A: May-Jul minus Mar-Apr",2021,"treated",0.2908039845526
+"online LG","A: May-Jul minus Mar-Apr",2014,"placebo",0.156517024282699
+"online LG","A: May-Jul minus Mar-Apr",2015,"placebo",0.0391601371197474
+"online LG","A: May-Jul minus Mar-Apr",2016,"placebo",0.0366384477521216
+"online LG","A: May-Jul minus Mar-Apr",2017,"placebo",0.145605443672093
+"online LG","A: May-Jul minus Mar-Apr",2018,"placebo",0.154428754047469
+"online LG","A: May-Jul minus Mar-Apr",2019,"placebo",0.100955919467314
+"online LG","A: May-Jul minus Mar-Apr",2023,"placebo",0.0496197994631338
+"online LG","A: May-Jul minus Mar-Apr",2024,"placebo",0.0848101804141486
+"online LG","A: May-Jul minus Mar-Apr",2025,"placebo",0.046693682544479
+"online LG","A: May-Jul minus Mar-Apr",2026,"placebo",0.0653540537820199
+"online LG","B: Apr-May minus Mar",2022,"treated",0.0564371956090284
+"online LG","B: Apr-May minus Mar",2014,"placebo",0.153446506970944
+"online LG","B: Apr-May minus Mar",2015,"placebo",-0.0901265545423122
+"online LG","B: Apr-May minus Mar",2016,"placebo",0.0544361790619519
+"online LG","B: Apr-May minus Mar",2017,"placebo",0.115936500886995
+"online LG","B: Apr-May minus Mar",2018,"placebo",0.178197629359993
+"online LG","B: Apr-May minus Mar",2019,"placebo",0.152135752140357
+"online LG","B: Apr-May minus Mar",2023,"placebo",0.0152530797258876
+"online LG","B: Apr-May minus Mar",2024,"placebo",0.0572495351803539
+"online LG","B: Apr-May minus Mar",2025,"placebo",-0.0284898872544623
+"online LG","B: Apr-May minus Mar",2026,"placebo",-0.0161053792904227
+"online DP","A: May-Jul minus Mar-Apr",2021,"treated",0.205365008214162
+"online DP","A: May-Jul minus Mar-Apr",2014,"placebo",0.0212448646975822
+"online DP","A: May-Jul minus Mar-Apr",2015,"placebo",0.0188488699506806
+"online DP","A: May-Jul minus Mar-Apr",2016,"placebo",-0.0162891847460536
+"online DP","A: May-Jul minus Mar-Apr",2017,"placebo",0.0977220441097089
+"online DP","A: May-Jul minus Mar-Apr",2018,"placebo",0.223413120579565
+"online DP","A: May-Jul minus Mar-Apr",2019,"placebo",0.202283096475885
+"online DP","A: May-Jul minus Mar-Apr",2023,"placebo",0.0327788294151112
+"online DP","A: May-Jul minus Mar-Apr",2024,"placebo",0.0222361461440492
+"online DP","A: May-Jul minus Mar-Apr",2025,"placebo",0.0472647368269499
+"online DP","A: May-Jul minus Mar-Apr",2026,"placebo",0.0307797625143422
+"online DP","B: Apr-May minus Mar",2022,"treated",0.0625810791419532
+"online DP","B: Apr-May minus Mar",2014,"placebo",-0.0193340048950574
+"online DP","B: Apr-May minus Mar",2015,"placebo",-0.0760448349141569
+"online DP","B: Apr-May minus Mar",2016,"placebo",-0.0929755439226874
+"online DP","B: Apr-May minus Mar",2017,"placebo",-0.0142457881168028
+"online DP","B: Apr-May minus Mar",2018,"placebo",0.186114496561146
+"online DP","B: Apr-May minus Mar",2019,"placebo",-0.203267695313933
+"online DP","B: Apr-May minus Mar",2023,"placebo",0.0723964321610389
+"online DP","B: Apr-May minus Mar",2024,"placebo",0.0241782831872577
+"online DP","B: Apr-May minus Mar",2025,"placebo",0.0185035053934932
+"online DP","B: Apr-May minus Mar",2026,"placebo",0.00977720001244364
+"online OT","A: May-Jul minus Mar-Apr",2021,"treated",-0.0284367618285195
+"online OT","A: May-Jul minus Mar-Apr",2014,"placebo",0.0114689611750514
+"online OT","A: May-Jul minus Mar-Apr",2015,"placebo",-0.0223580908046657
+"online OT","A: May-Jul minus Mar-Apr",2016,"placebo",0.0297950734403507
+"online OT","A: May-Jul minus Mar-Apr",2017,"placebo",0.121825582618253
+"online OT","A: May-Jul minus Mar-Apr",2018,"placebo",0.486906739924709
+"online OT","A: May-Jul minus Mar-Apr",2019,"placebo",-0.00219080182512243
+"online OT","A: May-Jul minus Mar-Apr",2023,"placebo",0.67725066517858
+"online OT","A: May-Jul minus Mar-Apr",2024,"placebo",0.69517207184261
+"online OT","A: May-Jul minus Mar-Apr",2025,"placebo",0.902059112414143
+"online OT","A: May-Jul minus Mar-Apr",2026,"placebo",0.914510988752408
+"online OT","B: Apr-May minus Mar",2022,"treated",0.0139251611905706
+"online OT","B: Apr-May minus Mar",2014,"placebo",-0.091983231231719
+"online OT","B: Apr-May minus Mar",2015,"placebo",-0.105760834001927
+"online OT","B: Apr-May minus Mar",2016,"placebo",-0.0533679521599986
+"online OT","B: Apr-May minus Mar",2017,"placebo",-0.0946012619502135
+"online OT","B: Apr-May minus Mar",2018,"placebo",0.183218430803127
+"online OT","B: Apr-May minus Mar",2019,"placebo",0.108298973574016
+"online OT","B: Apr-May minus Mar",2023,"placebo",1.03302702646697
+"online OT","B: Apr-May minus Mar",2024,"placebo",1.21489732647818
+"online OT","B: Apr-May minus Mar",2025,"placebo",0.529420260629728
+"online OT","B: Apr-May minus Mar",2026,"placebo",1.22173414573636
+"offline FD","A: May-Jul minus Mar-Apr",2021,"treated",-0.861703791702684
+"offline FD","A: May-Jul minus Mar-Apr",2014,"placebo",0.124316233510253
+"offline FD","A: May-Jul minus Mar-Apr",2015,"placebo",0.107598494984828
+"offline FD","A: May-Jul minus Mar-Apr",2016,"placebo",0.127754781404917
+"offline FD","A: May-Jul minus Mar-Apr",2017,"placebo",0.0199979629018081
+"offline FD","A: May-Jul minus Mar-Apr",2018,"placebo",0.254474957484835
+"offline FD","A: May-Jul minus Mar-Apr",2019,"placebo",0.0542778227630514
+"offline FD","A: May-Jul minus Mar-Apr",2023,"placebo",0.081430783250088
+"offline FD","A: May-Jul minus Mar-Apr",2024,"placebo",0.0844699414121663
+"offline FD","A: May-Jul minus Mar-Apr",2025,"placebo",0.0382866755850877
+"offline FD","A: May-Jul minus Mar-Apr",2026,"placebo",0.101499642901171
+"offline FD","B: Apr-May minus Mar",2022,"treated",-0.292070974464774
+"offline FD","B: Apr-May minus Mar",2014,"placebo",0.0249028357143217
+"offline FD","B: Apr-May minus Mar",2015,"placebo",0.0652677462707061
+"offline FD","B: Apr-May minus Mar",2016,"placebo",0.063842491807371
+"offline FD","B: Apr-May minus Mar",2017,"placebo",0.0801689288761516
+"offline FD","B: Apr-May minus Mar",2018,"placebo",0.243223917461119
+"offline FD","B: Apr-May minus Mar",2019,"placebo",-0.0348501216762145
+"offline FD","B: Apr-May minus Mar",2023,"placebo",0.114388493442966
+"offline FD","B: Apr-May minus Mar",2024,"placebo",0.0365345137530788
+"offline FD","B: Apr-May minus Mar",2025,"placebo",0.0391657364463178
+"offline FD","B: Apr-May minus Mar",2026,"placebo",0.141283124159177
+"offline CT","A: May-Jul minus Mar-Apr",2021,"treated",-0.666000129276437
+"offline CT","A: May-Jul minus Mar-Apr",2014,"placebo",0.0279368951689705
+"offline CT","A: May-Jul minus Mar-Apr",2015,"placebo",0.0356552815891007
+"offline CT","A: May-Jul minus Mar-Apr",2016,"placebo",0.0678504432582727
+"offline CT","A: May-Jul minus Mar-Apr",2017,"placebo",0.00939526980669925
+"offline CT","A: May-Jul minus Mar-Apr",2018,"placebo",0.0234553107860123
+"offline CT","A: May-Jul minus Mar-Apr",2019,"placebo",-0.0191354572549827
+"offline CT","A: May-Jul minus Mar-Apr",2023,"placebo",0.0220497102443673
+"offline CT","A: May-Jul minus Mar-Apr",2024,"placebo",-0.00975465756346239
+"offline CT","A: May-Jul minus Mar-Apr",2025,"placebo",0.0268444354550503
+"offline CT","A: May-Jul minus Mar-Apr",2026,"placebo",0.00780196401323963
+"offline CT","B: Apr-May minus Mar",2022,"treated",-0.188146566333884
+"offline CT","B: Apr-May minus Mar",2014,"placebo",-0.0101075169154043
+"offline CT","B: Apr-May minus Mar",2015,"placebo",0.0413465527448551
+"offline CT","B: Apr-May minus Mar",2016,"placebo",0.139576180202525
+"offline CT","B: Apr-May minus Mar",2017,"placebo",0.116323530846451
+"offline CT","B: Apr-May minus Mar",2018,"placebo",0.0865713262047905
+"offline CT","B: Apr-May minus Mar",2019,"placebo",-0.000226503549598078
+"offline CT","B: Apr-May minus Mar",2023,"placebo",0.121556630592892
+"offline CT","B: Apr-May minus Mar",2024,"placebo",0.0564864739976834
+"offline CT","B: Apr-May minus Mar",2025,"placebo",0.0960259072553278
+"offline CT","B: Apr-May minus Mar",2026,"placebo",0.123185225764988
+"offline EE","A: May-Jul minus Mar-Apr",2021,"treated",-0.522730654058549
+"offline EE","A: May-Jul minus Mar-Apr",2014,"placebo",0.124841662931214
+"offline EE","A: May-Jul minus Mar-Apr",2015,"placebo",0.0633306599839649
+"offline EE","A: May-Jul minus Mar-Apr",2016,"placebo",0.090654717668663
+"offline EE","A: May-Jul minus Mar-Apr",2017,"placebo",0.0290328317376733
+"offline EE","A: May-Jul minus Mar-Apr",2018,"placebo",0.00855956788626955
+"offline EE","A: May-Jul minus Mar-Apr",2019,"placebo",-0.024222625522281
+"offline EE","A: May-Jul minus Mar-Apr",2023,"placebo",0.0658362332650846
+"offline EE","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0475929641009714
+"offline EE","A: May-Jul minus Mar-Apr",2025,"placebo",-0.0135632911174781
+"offline EE","A: May-Jul minus Mar-Apr",2026,"placebo",-0.0678883251850912
+"offline EE","B: Apr-May minus Mar",2022,"treated",-0.157330079716548
+"offline EE","B: Apr-May minus Mar",2014,"placebo",0.0803960807418314
+"offline EE","B: Apr-May minus Mar",2015,"placebo",0.0317962509244651
+"offline EE","B: Apr-May minus Mar",2016,"placebo",-0.0197751698191198
+"offline EE","B: Apr-May minus Mar",2017,"placebo",-0.035016730400347
+"offline EE","B: Apr-May minus Mar",2018,"placebo",-0.0805503713239304
+"offline EE","B: Apr-May minus Mar",2019,"placebo",-0.0643824157374837
+"offline EE","B: Apr-May minus Mar",2023,"placebo",0.00207667878434847
+"offline EE","B: Apr-May minus Mar",2024,"placebo",-0.0231024966428706
+"offline EE","B: Apr-May minus Mar",2025,"placebo",-0.00549671791169715
+"offline EE","B: Apr-May minus Mar",2026,"placebo",-0.0451088185726078
+"offline TR","A: May-Jul minus Mar-Apr",2021,"treated",-0.116306298210439
+"offline TR","A: May-Jul minus Mar-Apr",2014,"placebo",0.0628915898942388
+"offline TR","A: May-Jul minus Mar-Apr",2015,"placebo",0.0913807535804168
+"offline TR","A: May-Jul minus Mar-Apr",2016,"placebo",0.14084426399117
+"offline TR","A: May-Jul minus Mar-Apr",2017,"placebo",-0.114526641600268
+"offline TR","A: May-Jul minus Mar-Apr",2018,"placebo",0.139526967038726
+"offline TR","A: May-Jul minus Mar-Apr",2019,"placebo",0.00471191113325276
+"offline TR","A: May-Jul minus Mar-Apr",2023,"placebo",0.0285903672932193
+"offline TR","A: May-Jul minus Mar-Apr",2024,"placebo",0.0480946484450158
+"offline TR","A: May-Jul minus Mar-Apr",2025,"placebo",-0.0216216895976586
+"offline TR","A: May-Jul minus Mar-Apr",2026,"placebo",0.0474120693271907
+"offline TR","B: Apr-May minus Mar",2022,"treated",-0.152531636679733
+"offline TR","B: Apr-May minus Mar",2014,"placebo",-0.0168439452253182
+"offline TR","B: Apr-May minus Mar",2015,"placebo",0.0190144463252508
+"offline TR","B: Apr-May minus Mar",2016,"placebo",0.0329233146704837
+"offline TR","B: Apr-May minus Mar",2017,"placebo",-0.00700576010754617
+"offline TR","B: Apr-May minus Mar",2018,"placebo",0.0871600224137268
+"offline TR","B: Apr-May minus Mar",2019,"placebo",-0.0104111600912375
+"offline TR","B: Apr-May minus Mar",2023,"placebo",-0.0301762731934581
+"offline TR","B: Apr-May minus Mar",2024,"placebo",-0.032501881980135
+"offline TR","B: Apr-May minus Mar",2025,"placebo",-0.0649088566125222
+"offline TR","B: Apr-May minus Mar",2026,"placebo",0.0540906143080768
+"offline LG","A: May-Jul minus Mar-Apr",2021,"treated",-0.213755701759268
+"offline LG","A: May-Jul minus Mar-Apr",2014,"placebo",0.125994253080865
+"offline LG","A: May-Jul minus Mar-Apr",2015,"placebo",0.105209737489204
+"offline LG","A: May-Jul minus Mar-Apr",2016,"placebo",0.142512723200703
+"offline LG","A: May-Jul minus Mar-Apr",2017,"placebo",0.0699764541082466
+"offline LG","A: May-Jul minus Mar-Apr",2018,"placebo",0.0532111780072917
+"offline LG","A: May-Jul minus Mar-Apr",2019,"placebo",0.00437133572155801
+"offline LG","A: May-Jul minus Mar-Apr",2023,"placebo",0.0511158385913468
+"offline LG","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0101265653807729
+"offline LG","A: May-Jul minus Mar-Apr",2025,"placebo",0.00409989031518521
+"offline LG","A: May-Jul minus Mar-Apr",2026,"placebo",0.0310579053908455
+"offline LG","B: Apr-May minus Mar",2022,"treated",-0.0821348069476677
+"offline LG","B: Apr-May minus Mar",2014,"placebo",0.0782946084370657
+"offline LG","B: Apr-May minus Mar",2015,"placebo",0.10954856519837
+"offline LG","B: Apr-May minus Mar",2016,"placebo",0.121989543224572
+"offline LG","B: Apr-May minus Mar",2017,"placebo",0.155336107338446
+"offline LG","B: Apr-May minus Mar",2018,"placebo",0.139620395243153
+"offline LG","B: Apr-May minus Mar",2019,"placebo",0.0248805399821066
+"offline LG","B: Apr-May minus Mar",2023,"placebo",0.157198301909943
+"offline LG","B: Apr-May minus Mar",2024,"placebo",-0.000376978301940056
+"offline LG","B: Apr-May minus Mar",2025,"placebo",0.0438207023573334
+"offline LG","B: Apr-May minus Mar",2026,"placebo",0.0941977963075828
+"offline DP","A: May-Jul minus Mar-Apr",2021,"treated",-0.145731959266023
+"offline DP","A: May-Jul minus Mar-Apr",2014,"placebo",-0.0175791666731655
+"offline DP","A: May-Jul minus Mar-Apr",2015,"placebo",-0.0462109180162216
+"offline DP","A: May-Jul minus Mar-Apr",2016,"placebo",0.000555101260296453
+"offline DP","A: May-Jul minus Mar-Apr",2017,"placebo",-0.0803569598040319
+"offline DP","A: May-Jul minus Mar-Apr",2018,"placebo",-0.053304254150266
+"offline DP","A: May-Jul minus Mar-Apr",2019,"placebo",-0.118025762008632
+"offline DP","A: May-Jul minus Mar-Apr",2023,"placebo",-0.00347490375076021
+"offline DP","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0163429287259689
+"offline DP","A: May-Jul minus Mar-Apr",2025,"placebo",-0.00277219199145051
+"offline DP","A: May-Jul minus Mar-Apr",2026,"placebo",0.00911504098660032
+"offline DP","B: Apr-May minus Mar",2022,"treated",-0.0633539117311628
+"offline DP","B: Apr-May minus Mar",2014,"placebo",0.188589141150288
+"offline DP","B: Apr-May minus Mar",2015,"placebo",0.163037869409592
+"offline DP","B: Apr-May minus Mar",2016,"placebo",0.158942433762768
+"offline DP","B: Apr-May minus Mar",2017,"placebo",0.187298839181413
+"offline DP","B: Apr-May minus Mar",2018,"placebo",0.148568233651147
+"offline DP","B: Apr-May minus Mar",2019,"placebo",0.0251127472796213
+"offline DP","B: Apr-May minus Mar",2023,"placebo",0.0902755985398471
+"offline DP","B: Apr-May minus Mar",2024,"placebo",0.045527004838636
+"offline DP","B: Apr-May minus Mar",2025,"placebo",0.0339935088806342
+"offline DP","B: Apr-May minus Mar",2026,"placebo",0.0842851187978866
+"offline OT","A: May-Jul minus Mar-Apr",2021,"treated",0.419819135678505
+"offline OT","A: May-Jul minus Mar-Apr",2014,"placebo",0.237541924588999
+"offline OT","A: May-Jul minus Mar-Apr",2015,"placebo",0.229688068678154
+"offline OT","A: May-Jul minus Mar-Apr",2016,"placebo",0.183666601691463
+"offline OT","A: May-Jul minus Mar-Apr",2017,"placebo",0.287055257523562
+"offline OT","A: May-Jul minus Mar-Apr",2018,"placebo",0.547838976522151
+"offline OT","A: May-Jul minus Mar-Apr",2019,"placebo",0.189923758574
+"offline OT","A: May-Jul minus Mar-Apr",2023,"placebo",0.0430616049464909
+"offline OT","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0423439572259703
+"offline OT","A: May-Jul minus Mar-Apr",2025,"placebo",-0.108809619618956
+"offline OT","A: May-Jul minus Mar-Apr",2026,"placebo",-0.105178198669009
+"offline OT","B: Apr-May minus Mar",2022,"treated",0.155133799824107
+"offline OT","B: Apr-May minus Mar",2014,"placebo",0.289441652553087
+"offline OT","B: Apr-May minus Mar",2015,"placebo",0.375366083132533
+"offline OT","B: Apr-May minus Mar",2016,"placebo",0.355926224294684
+"offline OT","B: Apr-May minus Mar",2017,"placebo",0.372794074105762
+"offline OT","B: Apr-May minus Mar",2018,"placebo",0.821607727815824
+"offline OT","B: Apr-May minus Mar",2019,"placebo",0.291600710072103
+"offline OT","B: Apr-May minus Mar",2023,"placebo",-0.139916276104184
+"offline OT","B: Apr-May minus Mar",2024,"placebo",-0.141257247362354
+"offline OT","B: Apr-May minus Mar",2025,"placebo",-0.15255657505536
+"offline OT","B: Apr-May minus Mar",2026,"placebo",-0.219389167519843
+"logit online share FD","A: May-Jul minus Mar-Apr",2021,"treated",1.60533369819421
+"logit online share FD","A: May-Jul minus Mar-Apr",2014,"placebo",0.115282573967371
+"logit online share FD","A: May-Jul minus Mar-Apr",2015,"placebo",-0.287836085699262
+"logit online share FD","A: May-Jul minus Mar-Apr",2016,"placebo",-0.055996717103143
+"logit online share FD","A: May-Jul minus Mar-Apr",2017,"placebo",0.10700010380325
+"logit online share FD","A: May-Jul minus Mar-Apr",2018,"placebo",0.0970925566489602
+"logit online share FD","A: May-Jul minus Mar-Apr",2019,"placebo",0.29253769405221
+"logit online share FD","A: May-Jul minus Mar-Apr",2023,"placebo",-0.0271371627806966
+"logit online share FD","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0345202921159058
+"logit online share FD","A: May-Jul minus Mar-Apr",2025,"placebo",0.00842242536022914
+"logit online share FD","A: May-Jul minus Mar-Apr",2026,"placebo",-0.0462277845050972
+"logit online share FD","B: Apr-May minus Mar",2022,"treated",0.507996020414762
+"logit online share FD","B: Apr-May minus Mar",2014,"placebo",0.138643216447384
+"logit online share FD","B: Apr-May minus Mar",2015,"placebo",-0.345978396268525
+"logit online share FD","B: Apr-May minus Mar",2016,"placebo",-0.0804147378648778
+"logit online share FD","B: Apr-May minus Mar",2017,"placebo",0.0518399858182126
+"logit online share FD","B: Apr-May minus Mar",2018,"placebo",0.0729972522952069
+"logit online share FD","B: Apr-May minus Mar",2019,"placebo",0.187896677415424
+"logit online share FD","B: Apr-May minus Mar",2023,"placebo",-0.0700156287789793
+"logit online share FD","B: Apr-May minus Mar",2024,"placebo",-0.00351520245858104
+"logit online share FD","B: Apr-May minus Mar",2025,"placebo",-0.0202923687329894
+"logit online share FD","B: Apr-May minus Mar",2026,"placebo",-0.114546335209272
+"logit online share CT","A: May-Jul minus Mar-Apr",2021,"treated",0.840739926313592
+"logit online share CT","A: May-Jul minus Mar-Apr",2014,"placebo",0.188474573629161
+"logit online share CT","A: May-Jul minus Mar-Apr",2015,"placebo",-0.0371171404122981
+"logit online share CT","A: May-Jul minus Mar-Apr",2016,"placebo",0.018782512888162
+"logit online share CT","A: May-Jul minus Mar-Apr",2017,"placebo",0.141719796899839
+"logit online share CT","A: May-Jul minus Mar-Apr",2018,"placebo",0.139708208762877
+"logit online share CT","A: May-Jul minus Mar-Apr",2019,"placebo",0.0616300326296249
+"logit online share CT","A: May-Jul minus Mar-Apr",2023,"placebo",0.00456404624374729
+"logit online share CT","A: May-Jul minus Mar-Apr",2024,"placebo",0.0307400827096871
+"logit online share CT","A: May-Jul minus Mar-Apr",2025,"placebo",0.0563772225443682
+"logit online share CT","A: May-Jul minus Mar-Apr",2026,"placebo",0.0453936632078353
+"logit online share CT","B: Apr-May minus Mar",2022,"treated",0.207813379686877
+"logit online share CT","B: Apr-May minus Mar",2014,"placebo",0.342599399167429
+"logit online share CT","B: Apr-May minus Mar",2015,"placebo",0.0438003294721994
+"logit online share CT","B: Apr-May minus Mar",2016,"placebo",0.0418345607288799
+"logit online share CT","B: Apr-May minus Mar",2017,"placebo",-0.0700628764141138
+"logit online share CT","B: Apr-May minus Mar",2018,"placebo",0.0901658258708762
+"logit online share CT","B: Apr-May minus Mar",2019,"placebo",0.0168786040135362
+"logit online share CT","B: Apr-May minus Mar",2023,"placebo",-0.0787726256530044
+"logit online share CT","B: Apr-May minus Mar",2024,"placebo",-0.0162787078171397
+"logit online share CT","B: Apr-May minus Mar",2025,"placebo",-0.0437384594632942
+"logit online share CT","B: Apr-May minus Mar",2026,"placebo",-0.0900827480264113
+"logit online share EE","A: May-Jul minus Mar-Apr",2021,"treated",0.54981737312505
+"logit online share EE","A: May-Jul minus Mar-Apr",2014,"placebo",-0.0104149994990639
+"logit online share EE","A: May-Jul minus Mar-Apr",2015,"placebo",-0.00250365584245582
+"logit online share EE","A: May-Jul minus Mar-Apr",2016,"placebo",-0.0296109656332082
+"logit online share EE","A: May-Jul minus Mar-Apr",2017,"placebo",0.00207829448485763
+"logit online share EE","A: May-Jul minus Mar-Apr",2018,"placebo",0.0790415574826524
+"logit online share EE","A: May-Jul minus Mar-Apr",2019,"placebo",0.0847123866721877
+"logit online share EE","A: May-Jul minus Mar-Apr",2023,"placebo",0.00346377401109891
+"logit online share EE","A: May-Jul minus Mar-Apr",2024,"placebo",0.0691007020348362
+"logit online share EE","A: May-Jul minus Mar-Apr",2025,"placebo",0.0719891415850031
+"logit online share EE","A: May-Jul minus Mar-Apr",2026,"placebo",0.0460420878592135
+"logit online share EE","B: Apr-May minus Mar",2022,"treated",-0.0366720712990515
+"logit online share EE","B: Apr-May minus Mar",2014,"placebo",-0.0313654522981728
+"logit online share EE","B: Apr-May minus Mar",2015,"placebo",-0.0843715907175078
+"logit online share EE","B: Apr-May minus Mar",2016,"placebo",-0.0385617126748468
+"logit online share EE","B: Apr-May minus Mar",2017,"placebo",-0.0806230156615582
+"logit online share EE","B: Apr-May minus Mar",2018,"placebo",0.0623904462753411
+"logit online share EE","B: Apr-May minus Mar",2019,"placebo",0.0275108898864005
+"logit online share EE","B: Apr-May minus Mar",2023,"placebo",-0.0886633544613156
+"logit online share EE","B: Apr-May minus Mar",2024,"placebo",-0.119095106923676
+"logit online share EE","B: Apr-May minus Mar",2025,"placebo",-0.111258023013463
+"logit online share EE","B: Apr-May minus Mar",2026,"placebo",-0.106961763325711
+"logit online share TR","A: May-Jul minus Mar-Apr",2021,"treated",-0.614173270397076
+"logit online share TR","A: May-Jul minus Mar-Apr",2014,"placebo",-0.0432440224346347
+"logit online share TR","A: May-Jul minus Mar-Apr",2015,"placebo",-0.0661578640755858
+"logit online share TR","A: May-Jul minus Mar-Apr",2016,"placebo",-0.193898294215926
+"logit online share TR","A: May-Jul minus Mar-Apr",2017,"placebo",0.027750753171403
+"logit online share TR","A: May-Jul minus Mar-Apr",2018,"placebo",-0.206926604073859
+"logit online share TR","A: May-Jul minus Mar-Apr",2019,"placebo",0.0375611876124532
+"logit online share TR","A: May-Jul minus Mar-Apr",2023,"placebo",-0.00979832712147133
+"logit online share TR","A: May-Jul minus Mar-Apr",2024,"placebo",-0.0431268489402648
+"logit online share TR","A: May-Jul minus Mar-Apr",2025,"placebo",-0.0250679161167315
+"logit online share TR","A: May-Jul minus Mar-Apr",2026,"placebo",-0.0439429845320531
+"logit online share TR","B: Apr-May minus Mar",2022,"treated",-0.144012076182746
+"logit online share TR","B: Apr-May minus Mar",2014,"placebo",-0.0274027523986407
+"logit online share TR","B: Apr-May minus Mar",2015,"placebo",-0.0853946207441618
+"logit online share TR","B: Apr-May minus Mar",2016,"placebo",-0.139898219364127
+"logit online share TR","B: Apr-May minus Mar",2017,"placebo",-0.186552348507015
+"logit online share TR","B: Apr-May minus Mar",2018,"placebo",-0.265466162838885
+"logit online share TR","B: Apr-May minus Mar",2019,"placebo",-0.0578072843179348
+"logit online share TR","B: Apr-May minus Mar",2023,"placebo",-0.0158995297008335
+"logit online share TR","B: Apr-May minus Mar",2024,"placebo",-0.045834251616418
+"logit online share TR","B: Apr-May minus Mar",2025,"placebo",-0.0469558781281341
+"logit online share TR","B: Apr-May minus Mar",2026,"placebo",-0.18258594936984
+"logit online share LG","A: May-Jul minus Mar-Apr",2021,"treated",0.50455968631187
+"logit online share LG","A: May-Jul minus Mar-Apr",2014,"placebo",0.0305227712018366
+"logit online share LG","A: May-Jul minus Mar-Apr",2015,"placebo",-0.0660496003694528
+"logit online share LG","A: May-Jul minus Mar-Apr",2016,"placebo",-0.105874275448581
+"logit online share LG","A: May-Jul minus Mar-Apr",2017,"placebo",0.075628989563842
+"logit online share LG","A: May-Jul minus Mar-Apr",2018,"placebo",0.101217576040176
+"logit online share LG","A: May-Jul minus Mar-Apr",2019,"placebo",0.0965845837457515
+"logit online share LG","A: May-Jul minus Mar-Apr",2023,"placebo",-0.00149603912821328
+"logit online share LG","A: May-Jul minus Mar-Apr",2024,"placebo",0.0949367457949222
+"logit online share LG","A: May-Jul minus Mar-Apr",2025,"placebo",0.0425937922292957
+"logit online share LG","A: May-Jul minus Mar-Apr",2026,"placebo",0.0342961483911737
+"logit online share LG","B: Apr-May minus Mar",2022,"treated",0.138572002556694
+"logit online share LG","B: Apr-May minus Mar",2014,"placebo",0.075151898533877
+"logit online share LG","B: Apr-May minus Mar",2015,"placebo",-0.199675119740682
+"logit online share LG","B: Apr-May minus Mar",2016,"placebo",-0.0675533641626167
+"logit online share LG","B: Apr-May minus Mar",2017,"placebo",-0.0393996064514464
+"logit online share LG","B: Apr-May minus Mar",2018,"placebo",0.0385772341168402
+"logit online share LG","B: Apr-May minus Mar",2019,"placebo",0.127255212158244
+"logit online share LG","B: Apr-May minus Mar",2023,"placebo",-0.141945222184057
+"logit online share LG","B: Apr-May minus Mar",2024,"placebo",0.0576265134822924
+"logit online share LG","B: Apr-May minus Mar",2025,"placebo",-0.072310589611795
+"logit online share LG","B: Apr-May minus Mar",2026,"placebo",-0.110303175598006
+"logit online share DP","A: May-Jul minus Mar-Apr",2021,"treated",0.351096967480182
+"logit online share DP","A: May-Jul minus Mar-Apr",2014,"placebo",0.0388240313707482
+"logit online share DP","A: May-Jul minus Mar-Apr",2015,"placebo",0.0650597879669026
+"logit online share DP","A: May-Jul minus Mar-Apr",2016,"placebo",-0.0168442860063478
+"logit online share DP","A: May-Jul minus Mar-Apr",2017,"placebo",0.178079003913744
+"logit online share DP","A: May-Jul minus Mar-Apr",2018,"placebo",0.276717374729831
+"logit online share DP","A: May-Jul minus Mar-Apr",2019,"placebo",0.320308858484518
+"logit online share DP","A: May-Jul minus Mar-Apr",2023,"placebo",0.0362537331658749
+"logit online share DP","A: May-Jul minus Mar-Apr",2024,"placebo",0.0385790748700244
+"logit online share DP","A: May-Jul minus Mar-Apr",2025,"placebo",0.0500369288184035
+"logit online share DP","A: May-Jul minus Mar-Apr",2026,"placebo",0.0216647215277399
+"logit online share DP","B: Apr-May minus Mar",2022,"treated",0.125934990873115
+"logit online share DP","B: Apr-May minus Mar",2014,"placebo",-0.207923146045347
+"logit online share DP","B: Apr-May minus Mar",2015,"placebo",-0.239082704323753
+"logit online share DP","B: Apr-May minus Mar",2016,"placebo",-0.251917977685453
+"logit online share DP","B: Apr-May minus Mar",2017,"placebo",-0.201544627298214
+"logit online share DP","B: Apr-May minus Mar",2018,"placebo",0.0375462629099941
+"logit online share DP","B: Apr-May minus Mar",2019,"placebo",-0.228380442593554
+"logit online share DP","B: Apr-May minus Mar",2023,"placebo",-0.0178791663788067
+"logit online share DP","B: Apr-May minus Mar",2024,"placebo",-0.0213487216513793
+"logit online share DP","B: Apr-May minus Mar",2025,"placebo",-0.0154900034871369
+"logit online share DP","B: Apr-May minus Mar",2026,"placebo",-0.0745079187854447
+"logit online share OT","A: May-Jul minus Mar-Apr",2021,"treated",-0.448255897507025
+"logit online share OT","A: May-Jul minus Mar-Apr",2014,"placebo",-0.226072963413951
+"logit online share OT","A: May-Jul minus Mar-Apr",2015,"placebo",-0.252046159482823
+"logit online share OT","A: May-Jul minus Mar-Apr",2016,"placebo",-0.153871528251115
+"logit online share OT","A: May-Jul minus Mar-Apr",2017,"placebo",-0.165229674905311
+"logit online share OT","A: May-Jul minus Mar-Apr",2018,"placebo",-0.060932236597445
+"logit online share OT","A: May-Jul minus Mar-Apr",2019,"placebo",-0.192114560399122
+"logit online share OT","A: May-Jul minus Mar-Apr",2023,"placebo",0.634189060232091
+"logit online share OT","A: May-Jul minus Mar-Apr",2024,"placebo",0.737516029068578
+"logit online share OT","A: May-Jul minus Mar-Apr",2025,"placebo",1.0108687320331
+"logit online share OT","A: May-Jul minus Mar-Apr",2026,"placebo",1.01968918742142
+"logit online share OT","B: Apr-May minus Mar",2022,"treated",-0.141208638633533
+"logit online share OT","B: Apr-May minus Mar",2014,"placebo",-0.381424883784811
+"logit online share OT","B: Apr-May minus Mar",2015,"placebo",-0.48112691713446
+"logit online share OT","B: Apr-May minus Mar",2016,"placebo",-0.409294176454684
+"logit online share OT","B: Apr-May minus Mar",2017,"placebo",-0.467395336055981
+"logit online share OT","B: Apr-May minus Mar",2018,"placebo",-0.638389297012697
+"logit online share OT","B: Apr-May minus Mar",2019,"placebo",-0.183301736498085
+"logit online share OT","B: Apr-May minus Mar",2023,"placebo",1.17294330257115
+"logit online share OT","B: Apr-May minus Mar",2024,"placebo",1.35615457384053
+"logit online share OT","B: Apr-May minus Mar",2025,"placebo",0.681976835685085
+"logit online share OT","B: Apr-May minus Mar",2026,"placebo",1.4411233132562
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2021,"treated",-0.408964527433394
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2014,"placebo",0.100473510994476
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2015,"placebo",0.0811075653270166
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2016,"placebo",0.111982567622945
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2017,"placebo",-0.00458900004666418
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2018,"placebo",0.119230902645455
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2019,"placebo",0.0121898375719987
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2023,"placebo",0.0519182652945851
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2024,"placebo",0.027615058020384
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2025,"placebo",0.00442425776611799
+"offline contact (FD+CT+EE+TR)","A: May-Jul minus Mar-Apr",2026,"placebo",0.0337915899402965
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2022,"treated",-0.190818509437893
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2014,"placebo",0.0306782785032276
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2015,"placebo",0.040954501822366
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2016,"placebo",0.0340551272103795
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2017,"placebo",0.0198372821814594
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2018,"placebo",0.0714352427275742
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2019,"placebo",-0.0379200266066917
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2023,"placebo",0.0273739724612803
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2024,"placebo",-0.00326599294975694
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2025,"placebo",-0.00140002755808766
+"offline contact (FD+CT+EE+TR)","B: Apr-May minus Mar",2026,"placebo",0.0635844312932718
+"online excluding OT","A: May-Jul minus Mar-Apr",2021,"treated",0.205614029197417
+"online excluding OT","A: May-Jul minus Mar-Apr",2014,"placebo",0.0712136753805837
+"online excluding OT","A: May-Jul minus Mar-Apr",2015,"placebo",0.0283037609325696
+"online excluding OT","A: May-Jul minus Mar-Apr",2016,"placebo",0.0100527797261805
+"online excluding OT","A: May-Jul minus Mar-Apr",2017,"placebo",0.0252462192002589
+"online excluding OT","A: May-Jul minus Mar-Apr",2018,"placebo",0.0910375784741184
+"online excluding OT","A: May-Jul minus Mar-Apr",2019,"placebo",0.118163389611848
+"online excluding OT","A: May-Jul minus Mar-Apr",2023,"placebo",0.0427535340734018
+"online excluding OT","A: May-Jul minus Mar-Apr",2024,"placebo",0.0272523582003217
+"online excluding OT","A: May-Jul minus Mar-Apr",2025,"placebo",0.0353129751086314
+"online excluding OT","A: May-Jul minus Mar-Apr",2026,"placebo",0.0196850963258441
+"online excluding OT","B: Apr-May minus Mar",2022,"treated",0.0178106789122339
+"online excluding OT","B: Apr-May minus Mar",2014,"placebo",0.0232165355421472
+"online excluding OT","B: Apr-May minus Mar",2015,"placebo",-0.0641396633617184
+"online excluding OT","B: Apr-May minus Mar",2016,"placebo",-0.0595810837636002
+"online excluding OT","B: Apr-May minus Mar",2017,"placebo",-0.0866546491823144
+"online excluding OT","B: Apr-May minus Mar",2018,"placebo",0.00917436051865295
+"online excluding OT","B: Apr-May minus Mar",2019,"placebo",-0.0349055567937278
+"online excluding OT","B: Apr-May minus Mar",2023,"placebo",0.0120421087354998
+"online excluding OT","B: Apr-May minus Mar",2024,"placebo",-0.0262949573635964
+"online excluding OT","B: Apr-May minus Mar",2025,"placebo",-0.0353228911931431
+"online excluding OT","B: Apr-May minus Mar",2026,"placebo",-0.0529147189140708
+"online total","A: May-Jul minus Mar-Apr",2021,"treated",0.118396961348488
+"online total","A: May-Jul minus Mar-Apr",2014,"placebo",0.0374590058940356
+"online total","A: May-Jul minus Mar-Apr",2015,"placebo",0.0009730493010629
+"online total","A: May-Jul minus Mar-Apr",2016,"placebo",0.0223648610840605
+"online total","A: May-Jul minus Mar-Apr",2017,"placebo",0.0840920103060299
+"online total","A: May-Jul minus Mar-Apr",2018,"placebo",0.334866963243055
+"online total","A: May-Jul minus Mar-Apr",2019,"placebo",0.0401743199935751
+"online total","A: May-Jul minus Mar-Apr",2023,"placebo",0.372755736058199
+"online total","A: May-Jul minus Mar-Apr",2024,"placebo",0.37307686706794
+"online total","A: May-Jul minus Mar-Apr",2025,"placebo",0.413997348950403
+"online total","A: May-Jul minus Mar-Apr",2026,"placebo",0.423862023938494
+"online total","B: Apr-May minus Mar",2022,"treated",0.0167305264527258
+"online total","B: Apr-May minus Mar",2014,"placebo",-0.0419292058712735
+"online total","B: Apr-May minus Mar",2015,"placebo",-0.0865891857902277
+"online total","B: Apr-May minus Mar",2016,"placebo",-0.055761591563563
+"online total","B: Apr-May minus Mar",2017,"placebo",-0.091022128040926
+"online total","B: Apr-May minus Mar",2018,"placebo",0.11780547496835
+"online total","B: Apr-May minus Mar",2019,"placebo",0.0597909884786105
+"online total","B: Apr-May minus Mar",2023,"placebo",0.527193724680597
+"online total","B: Apr-May minus Mar",2024,"placebo",0.561742103612179
+"online total","B: Apr-May minus Mar",2025,"placebo",0.146231836259894
+"online total","B: Apr-May minus Mar",2026,"placebo",0.527165282493133
+"offline total","A: May-Jul minus Mar-Apr",2021,"treated",0.0812675091193285
+"offline total","A: May-Jul minus Mar-Apr",2014,"placebo",0.147996306094896
+"offline total","A: May-Jul minus Mar-Apr",2015,"placebo",0.141396782375669
+"offline total","A: May-Jul minus Mar-Apr",2016,"placebo",0.151502083895082
+"offline total","A: May-Jul minus Mar-Apr",2017,"placebo",0.132679725097905
+"offline total","A: May-Jul minus Mar-Apr",2018,"placebo",0.369553860950973
+"offline total","A: May-Jul minus Mar-Apr",2019,"placebo",0.0878030926448119
+"offline total","A: May-Jul minus Mar-Apr",2023,"placebo",0.0345018121843701
+"offline total","A: May-Jul minus Mar-Apr",2024,"placebo",-0.00228892832247141
+"offline total","A: May-Jul minus Mar-Apr",2025,"placebo",-0.0315951135978167
+"offline total","A: May-Jul minus Mar-Apr",2026,"placebo",-0.0138848118756023
+"offline total","B: Apr-May minus Mar",2022,"treated",-0.00991125650278946
+"offline total","B: Apr-May minus Mar",2014,"placebo",0.163240412705434
+"offline total","B: Apr-May minus Mar",2015,"placebo",0.214506831352477
+"offline total","B: Apr-May minus Mar",2016,"placebo",0.216265861753417
+"offline total","B: Apr-May minus Mar",2017,"placebo",0.228626188383078
+"offline total","B: Apr-May minus Mar",2018,"placebo",0.539904272806613
+"offline total","B: Apr-May minus Mar",2019,"placebo",0.134657634957776
+"offline total","B: Apr-May minus Mar",2023,"placebo",0.00142118750212106
+"offline total","B: Apr-May minus Mar",2024,"placebo",-0.0260517342036088
+"offline total","B: Apr-May minus Mar",2025,"placebo",-0.0367588750113939
+"offline total","B: Apr-May minus Mar",2026,"placebo",-0.0192405987591506
